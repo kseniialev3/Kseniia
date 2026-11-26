@@ -1,0 +1,72 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Острівний квест — рівняння</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;color:#24475b;background:linear-gradient(#c9f0f2,#f5fbe9);min-height:100vh}main{max-width:980px;margin:auto;padding:18px}header{text-align:center}h1{margin:8px;color:#20576b;font-size:clamp(26px,4vw,40px)}.sub{color:#59798a}.panel{background:#ffffffed;border:2px solid #cce8df;border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px #427b7620}.hide{display:none!important}.center{text-align:center}.hero{font-size:76px}.btn{border:0;border-radius:13px;padding:12px 20px;background:#269b83;color:white;font-weight:800;font-size:16px;cursor:pointer;margin:5px}.btn.alt{background:#e8f4f2;color:#315e68;border:1px solid #c4e1db}.btn.gold{background:#f5bd50;color:#62430c}.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{background:#eff9f5;border:1px solid #d3ece2;border-radius:12px;padding:9px 14px;font-weight:700}.map{background:radial-gradient(ellipse,#c5f1d8 0 8%,transparent 9%),linear-gradient(145deg,#a7e4e9,#82cbd9);border:3px solid #b7e4d9;border-radius:22px;padding:20px;margin-top:14px}.islands{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 8px}.island{height:150px;position:relative;border:0;background:transparent;cursor:pointer;color:#24475b}.island:before{content:"";position:absolute;inset:24px 3px 8px;background:linear-gradient(145deg,#fff1b9,#e5c878);border:3px solid #c5a75b;border-radius:48% 52% 44% 56%;box-shadow:0 7px 0 #77b8a5}.island.done:before{background:linear-gradient(145deg,#d1f2ba,#8ed69b);border-color:#64b17b}.island.lock:before{background:#c7d7d8;border-color:#a0b5b7}.island.active:before{outline:4px solid #ffbd4c;outline-offset:2px}.palm{position:absolute;top:3px;left:0;right:0;font-size:30px}.num{position:absolute;top:60px;left:0;right:0;font-size:24px;font-weight:900}.nm{position:absolute;bottom:12px;left:0;right:0;font-size:12px;font-weight:800}.legend{text-align:center;font-size:13px;color:#557b85;margin:8px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{background:#e9f6f2;border-radius:99px;padding:8px 13px;font-weight:800}.bar{height:10px;background:#e4eeee;border-radius:20px;overflow:hidden;flex:1;min-width:100px}.bar div{height:100%;background:linear-gradient(90deg,#53c98d,#58b6d1);width:0}.task{margin-top:16px;padding:22px;background:linear-gradient(130deg,#fff9e8,#effbf7);border:2px solid #e8dfbd;border-radius:18px}.scene{font-size:42px}.story{font-size:clamp(18px,2.5vw,22px);line-height:1.55}.hint,.feedback{padding:12px 14px;border-radius:12px;margin-top:12px;line-height:1.5}.hint{background:#eef5ff;border:1px solid #d4e3f5}.good{background:#e3f8e9;color:#246b45;border:1px solid #bce5c8}.bad{background:#fff0e8;color:#98512f;border:1px solid #f0c7ac}label{display:block;font-weight:800;margin:14px 0 6px}input{font-size:20px;padding:11px;border:2px solid #b9d9d9;border-radius:12px;width:min(100%,330px)}.actions{margin-top:14px}.finish{text-align:center}.treasure{font-size:80px}.results{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px}.results div{padding:16px;background:#eff9f5;border-radius:13px;min-width:130px}.results b{display:block;font-size:26px;color:#168b78}@media(max-width:650px){main{padding:10px}.islands{grid-template-columns:repeat(2,1fr);gap:5px}.island{height:105px}.island:before{inset:15px 6px 4px}.palm{font-size:24px;top:0}.num{top:42px;font-size:20px}.nm{bottom:7px;font-size:11px}}
+</style></head><body><main><header><h1>🏝️ Острівний квест</h1><div class="sub">Розв’язуємо життєві задачі за допомогою рівнянь · 5 клас</div></header>
+<section id="intro" class="panel center"><div class="hero">🧭🌴</div><h2>Мандрівка островами рівнянь</h2><p>На тебе чекають 10 пригод із повсякденного життя. На кожному острові познач невідоме буквою x, склади рівняння, розв’яжи його та введи числову відповідь. Починаємо з простих задач, а далі кількість дій поступово зростатиме.</p><p>Острови відкриваються по черзі. За неправильну спробу нараховується помилка, але можна пробувати знову.</p><button class="btn gold" onclick="start()">Почати квест 🚀</button></section>
+<section id="map" class="panel hide"><div class="top"><h2>🗺️ Карта пригод</h2><span class="pill" id="progress">Пройдено: 0/10</span></div><div class="stats"><div class="stat">❌ Помилки: <span id="errors">0</span></div><div class="stat">⏱️ Час: <span id="clock">00:00</span></div><div class="stat">🚪 Виходи: <span id="exitCount">0</span></div></div><div class="actions"><button class="btn alt" onclick="downloadExitReport()">Завантажити звіт про виходи</button></div><div class="map"><div class="islands" id="islands"></div></div><div class="legend">⭐ активний острів　✅ пройдено　🔒 закрито</div></section>
+<section id="task" class="panel hide"><div class="top"><span class="pill" id="islandNo">Острів 1 із 10</span><div class="bar"><div id="bar"></div></div><span class="pill" id="timer">00:00</span></div><div class="task"><div class="scene" id="scene"></div><h2 id="title"></h2><div class="story" id="story"></div><label for="answer">Введи значення x:</label><input id="answer" type="number" inputmode="numeric" placeholder="Твоя відповідь"><div class="actions"><button class="btn" id="check" onclick="check()">Перевірити</button><button class="btn alt" onclick="hint()">Підказка</button><button class="btn alt" onclick="showMap()">До карти</button></div><div id="feedback" class="feedback hide"></div><div id="hint" class="hint hide"></div><div id="next" class="hide"><button class="btn gold" onclick="next()">Наступний острів ➜</button></div></div></section>
+<section id="finish" class="panel finish hide"><div class="treasure">🏆💎</div><h2>Ти знайшов скарб!</h2><p>Вітаю! Ти пройшов усі 10 островів і навчився розв’язувати життєві задачі за допомогою рівнянь!</p><div class="results"><div><b id="finalTime"></b><small>Витрачений час</small></div><div><b id="finalErrors"></b><small>Неправильних спроб</small></div><div><b>10/10</b><small>Островів пройдено</small></div></div><p id="praise"></p><button class="btn gold" onclick="again()">Пройти ще раз 🔁</button></section></main>
+<script>
+
+const EXIT_KEY="islandQuestExitLog_v1";
+const ACTIVE_KEY="islandQuestActive_v1";
+function readExitLog(){try{return JSON.parse(localStorage.getItem(EXIT_KEY)||"[]")}catch(e){return []}}
+function writeExitLog(log){try{localStorage.setItem(EXIT_KEY,JSON.stringify(log))}catch(e){}}
+function beginExitTracking(){
+  try{
+    const previous=localStorage.getItem(ACTIVE_KEY);
+    if(previous==="active"){
+      const log=readExitLog();
+      log.push({time:new Date().toISOString(),type:"Сесію перервано або сторінку закрито без фіксації виходу",island:localStorage.getItem("islandQuestLastIsland")||"—"});
+      writeExitLog(log);
+    }
+    localStorage.setItem(ACTIVE_KEY,"active");
+  }catch(e){}
+}
+let exitRecorded=false;
+function recordPageExit(){
+  if(exitRecorded)return;exitRecorded=true;
+  try{
+    const log=readExitLog();
+    log.push({time:new Date().toISOString(),type:"Вихід зі сторінки інтерактиву",island:localStorage.getItem("islandQuestLastIsland")||"—"});
+    writeExitLog(log);localStorage.setItem(ACTIVE_KEY,"inactive");
+  }catch(e){}
+}
+function downloadExitReport(){
+  const log=readExitLog();
+  const rows=[["Дата і час","Подія","Острів"],...log.map(x=>[new Date(x.time).toLocaleString("uk-UA"),x.type,x.island])];
+  const csv="\\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="zvit_pro_vykhody_z_interaktyvu.csv";a.click();URL.revokeObjectURL(url);
+}
+beginExitTracking();
+window.addEventListener("pagehide",recordPageExit);
+
+const T=[
+["🍎","Покупка в кіоску","У кіоску Оля купила яблука за 36 грн. Після покупки в неї залишилося 64 грн. Скільки грошей було в Олі спочатку?",100,"Нехай x — гроші спочатку. x − 36 = 64. Отже, x = 64 + 36 = 100 грн.","Познач x — початкову суму. Від неї відняли 36 грн і отримали 64 грн."],
+["🚌","Квиток на автобус","Марко витратив 28 грн на автобусний квиток, і в нього залишилося 47 грн. Скільки гривень було в Марка спочатку?",75,"x − 28 = 47; x = 47 + 28 = 75 грн.","Нехай x — початкова сума. Від неї відняли 28 грн."],
+["⭐","Наклейки для колекції","У Софійки було 12 наклейок. Подруга подарувала їй ще кілька, і стало 31 наклейка. Скільки наклейок подарувала подруга?",19,"12 + x = 31; x = 31 − 12 = 19 наклейок.","До 12 додали невідому кількість x і отримали 31."],
+["💧","Пляшки з водою","Для команди купили однакові пляшки води по 2 л. Разом у пляшках 18 л води. Скільки пляшок купили?",9,"2x = 18; x = 18 : 2 = 9 пляшок.","Нехай x — кількість пляшок. У кожній по 2 л."],
+["🎬","Похід у кіно","Двоє друзів купили однакові квитки в кіно та попкорн за 40 грн. Усього заплатили 240 грн. Скільки коштував один квиток?",100,"2x + 40 = 240; 2x = 200; x = 100 грн.","За два квитки — 2x грн, ще 40 грн за попкорн."],
+["🎁","Пакунки для ярмарку","Для ярмарку підготували 3 однакові пакунки. У кожен поклали x сувенірів і ще 5 листівок. Усього використали 36 предметів. Скільки сувенірів було в одному пакунку?",7,"3(x + 5) = 36; x + 5 = 12; x = 7 сувенірів.","В одному пакунку x + 5 предметів, пакунків три."],
+["🧺","Покупки для пікніка","Для пікніка купили 2 однакові набори. У кожному наборі сік коштував x грн, а печиво — 18 грн. За два набори заплатили 116 грн. Скільки коштував сік в одному наборі?",40,"2(x + 18) = 116; x + 18 = 58; x = 40 грн.","Вартість одного набору — x + 18 грн. Таких наборів два."],
+["⚽","Спортивний челендж","У понеділок команда набрала x балів. У вівторок — удвічі більше, ніж у понеділок, а в середу — на 15 балів більше, ніж у понеділок. За три дні команда набрала 75 балів. Скільки балів було в понеділок?",15,"x + 2x + (x + 15) = 75; 4x + 15 = 75; 4x = 60; x = 15 балів.","Понеділок — x, вівторок — 2x, середа — x + 15."],
+["🎒","Підготовка до подорожі","Для подорожі купили 4 однакові пляшки води та перекус за 32 грн. Усього витратили 152 грн. Скільки коштувала одна пляшка?",30,"4x + 32 = 152; 4x = 120; x = 30 грн.","Чотири пляшки коштують 4x грн. Додай вартість перекусу."],
+["🎡","Шкільний фестиваль","На фестивалі було 5 однакових столів. На кожному розклали x порцій печива, а потім додали ще по 8 порцій фруктів. На всіх столах разом стало 90 порцій. Скільки порцій печива було на одному столі?",10,"5(x + 8) = 90; x + 8 = 18; x = 10 порцій.","На одному столі x + 8 порцій. Столів п’ять."]
+];
+let done=0,errors=0,idx=0,started=0,tick=null,solved=false;
+const $=x=>document.getElementById(x);
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function elapsed(){return Math.floor((Date.now()-started)/1000)}
+function stats(){$("progress").textContent=`Пройдено: ${done}/10`;$("errors").textContent=errors;$("clock").textContent=fmt(elapsed());$("exitCount").textContent=readExitLog().length}
+function screen(id){["intro","map","task","finish"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function start(){exitRecorded=false;try{localStorage.setItem(ACTIVE_KEY,"active")}catch(e){}done=0;errors=0;idx=0;started=Date.now();clearInterval(tick);tick=setInterval(()=>{stats();if(!$("task").classList.contains("hide"))$("timer").textContent=fmt(elapsed())},1000);showMap()}
+function showMap(){stats();let root=$("islands");root.innerHTML="";T.forEach((t,i)=>{let b=document.createElement("button");b.className="island "+(i<done?"done":i===done?"active":"lock");b.disabled=i>done;b.innerHTML=`<span class="palm">${i<done?"🌴":"🏝️"}</span><span class="num">${i+1}</span><span class="nm">${["Кіоск","Автобус","Наклейки","Вода","Кіно","Пакунки","Пікнік","Спорт","Подорож","Фестиваль"][i]}</span>`;b.onclick=()=>open(i);root.appendChild(b)});screen("map")}
+function open(i){if(i>done)return;idx=i;try{localStorage.setItem("islandQuestLastIsland",String(i+1))}catch(e){}solved=i<done;$("islandNo").textContent=`Острів ${i+1} із 10`;$("bar").style.width=(done*10)+"%";$("scene").textContent=T[i][0];$("title").textContent=T[i][1];$("story").textContent=T[i][2];$("answer").value="";$("answer").disabled=solved;$("check").disabled=solved;$("feedback").className="feedback hide";$("hint").className="hint hide";$("next").classList.toggle("hide",!solved);if(solved){$("feedback").className="feedback good";$("feedback").textContent="Острів уже пройдено! "+T[i][4]}screen("task")}
+function check(){if(solved)return;let v=$("answer").value.trim();if(!v){feedback("bad","Введи відповідь числом 🙂");return}if(Number(v)===T[idx][3]){solved=true;done++;$("answer").disabled=true;$("check").disabled=true;feedback("good","Правильно! 🎉 "+T[idx][4]);$("next").classList.remove("hide");$("bar").style.width=(done*10)+"%";stats()}else{errors++;feedback("bad","Поки що не так. Перевір рівняння та обчислення і спробуй ще раз.");stats();$("answer").select()}}
+function feedback(c,t){$("feedback").className="feedback "+c;$("feedback").textContent=t}
+function hint(){$("hint").className="hint";$("hint").textContent="💡 Підказка: "+T[idx][5]}
+function next(){if(done===10){clearInterval(tick);$("finalTime").textContent=fmt(elapsed());$("finalErrors").textContent=errors;$("praise").textContent=errors===0?"Жодної помилки! Ти капітан рівнянь! 🏆":"Ти впорався/впоралася! Кожна спроба допомагає навчитися. Чудова робота! 🌟";screen("finish")}else showMap()}
+function again(){clearInterval(tick);screen("intro")}
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+</script></body></html>
