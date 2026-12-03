@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рулетка завдань — вправа 495</title>
+<style>
+:root{--ink:#24313b;--muted:#667780;--blue:#176f9b;--gold:#e5a62d;--line:#d9e2e7;--bg:#f2f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:24px 16px 42px}
+header,.panel,.wheelcard,.pool{background:#fff;border:1px solid var(--line);border-radius:18px}
+header{padding:22px;margin-bottom:18px}h1{margin:0 0 7px;font-size:clamp(24px,4vw,34px)}.muted{color:var(--muted);margin:0;line-height:1.5}
+.panel{padding:16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:11px;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.spin{background:var(--blue);color:#fff}.reset{background:#edf3f6;color:#31505f}
+.status{font-weight:700;color:var(--blue)}
+.wheels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wheelcard{padding:18px;text-align:center;min-width:0}.wheelcard h2{margin:0 0 12px;font-size:19px}
+.wheel{width:min(100%,330px);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;border:8px solid #e8eef1;position:relative;display:grid;place-items:center;overflow:hidden;background:conic-gradient(#eaf4f8 0 40deg,#d8ebf2 40deg 80deg,#f9edcf 80deg 120deg,#e5f1e8 120deg 160deg,#eaf4f8 160deg 200deg,#d8ebf2 200deg 240deg,#f9edcf 240deg 280deg,#e5f1e8 280deg 320deg,#eaf4f8 320deg 360deg);transition:transform 2.2s cubic-bezier(.12,.75,.12,1)}
+.wheel:before{content:"";position:absolute;inset:17%;border-radius:50%;border:2px dashed #91aab6}
+.wheelcenter{z-index:1;background:#fff;border:5px solid var(--gold);width:44%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 14px #22334420}
+.wheelcenter strong{font-size:clamp(32px,5vw,48px);color:var(--blue)}
+.pointer{position:absolute;z-index:2;top:-2px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:27px solid #d58d13;filter:drop-shadow(0 2px 2px #0002)}
+.result{min-height:90px;background:#f7fafb;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}
+.result .num{font-size:13px;color:var(--blue);font-weight:800;margin-bottom:5px}.result .task{font:18px/1.45 Georgia,serif;overflow-wrap:anywhere}
+.pool{padding:18px;margin-top:18px}.pool h2{margin:0 0 10px;font-size:18px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#f8fafb;border-radius:9px;padding:7px 10px;font-weight:700;color:#47606c}.chip.used{opacity:.28;text-decoration:line-through;background:#f0f0f0}
+.footer{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:720px){.wheels{grid-template-columns:1fr}.wheel{width:min(80vw,300px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Рулетка завдань · № 495</h1>
+ <p class="muted">Дві команди отримують завдання одночасно. Кожне завдання може випасти лише один раз: щойно воно випало в одній рулетці, воно автоматично зникає з обох.</p>
+</header>
+<section class="panel">
+ <div><div class="status" id="status">Залишилося 9 завдань</div><p class="muted" id="round">Готові? Запускайте обидві рулетки!</p></div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap">
+  <button class="spin" id="spin">Крутити обидві рулетки</button>
+  <button class="reset" id="reset">Почати спочатку</button>
+ </div>
+</section>
+<main class="wheels">
+ <section class="wheelcard">
+  <h2>Команда 1</h2>
+  <div class="wheel" id="wheel1"><div class="pointer"></div><div class="wheelcenter"><strong>?</strong></div></div>
+  <div class="result" id="result1"><div class="muted">Тут з’явиться завдання першої команди.</div></div>
+ </section>
+ <section class="wheelcard">
+  <h2>Команда 2</h2>
+  <div class="wheel" id="wheel2"><div class="pointer"></div><div class="wheelcenter"><strong>?</strong></div></div>
+  <div class="result" id="result2"><div class="muted">Тут з’явиться завдання другої команди.</div></div>
+ </section>
+</main>
+<section class="pool">
+ <h2>Невибрані завдання</h2>
+ <div class="chips" id="pool"></div>
+ <p class="footer">Коли завдання випадає, воно позначається як використане та більше не бере участі в жодній рулетці. Коли залишиться одне завдання, воно буде видане лише одній команді.</p>
+</section>
+</div>
+<script>
+const tasks=[
+ {n:1,t:'(m − 9)² − 3(m − 9)'},
+ {n:2,t:'a(a + 5)² + (a + 5)'},
+ {n:3,t:'(m² − 3) − n(m² − 3)²'},
+ {n:4,t:'8c(p − 12) + 7d(p − 12)²'},
+ {n:5,t:'a(2a + b)(a + b) − 4a(a + b)²'},
+ {n:6,t:'3m²(m − 8) + 6m(m − 8)²'},
+ {n:7,t:'(2a + 3)(a + 5) + (a − 1)(a + 5)'},
+ {n:8,t:'(3x + 7)(4y − 1) − (4y − 1)(2x + 10)'},
+ {n:9,t:'(5m − n)³(m + 8n)² − (5m − n)²(m + 8n)³'}
+];
+let remaining=[...tasks],round=0,locked=false,rot=[0,0];
+const $=id=>document.getElementById(id);
+function renderPool(){
+ $('pool').innerHTML=tasks.map(t=>`<span class="chip ${remaining.some(r=>r.n===t.n)?'':'used'}">№ ${t.n}</span>`).join('');
+ $('status').textContent=`Залишилося ${remaining.length} завдань`;
+ $('spin').disabled=locked||remaining.length===0;
+}
+function pickRandom(arr){return Math.floor(Math.random()*arr.length)}
+function showResult(id,t){
+ $(id).innerHTML=t?`<div class="num">ЗАВДАННЯ № ${t.n}</div><div class="task">${t.t}</div>`:`<div class="muted">Цього раунду завдання не дісталося.</div>`;
+}
+function spinWheel(wheelId,chosen,slot){
+ const wheel=$(wheelId);
+ const idx=chosen?chosen.n:0;
+ const extra=1440+Math.random()*720;
+ rot[slot]+=extra+(chosen?idx*37:0);
+ wheel.style.transform=`rotate(${rot[slot]}deg)`;
+ wheel.querySelector('strong').textContent=chosen?chosen.n:'—';
+}
+$('spin').addEventListener('click',()=>{
+ if(locked||remaining.length===0)return;
+ locked=true;$('spin').disabled=true;
+ round++;
+ const shuffled=[...remaining].sort(()=>Math.random()-.5);
+ const one=shuffled[0]||null, two=shuffled[1]||null;
+ // Reserve and remove both selected tasks from the shared pool immediately.
+ const selected=[one,two].filter(Boolean);
+ const ids=new Set(selected.map(t=>t.n));
+ remaining=remaining.filter(t=>!ids.has(t.n));
+ $('round').textContent=`Раунд ${round}: рулетки обертаються одночасно…`;
+ spinWheel('wheel1',one,0);spinWheel('wheel2',two,1);
+ renderPool();
+ setTimeout(()=>{
+  showResult('result1',one);showResult('result2',two);
+  if(remaining.length===0)$('round').textContent='Усі завдання розподілено!';
+  else if(remaining.length===1)$('round').textContent='Залишилося одне завдання — наступного разу воно дістанеться одній команді.';
+  else $('round').textContent=`Раунд ${round} завершено. Можна запускати наступний раунд.`;
+  locked=false;renderPool();
+ },2350);
+});
+$('reset').addEventListener('click',()=>{
+ if(locked)return;
+ remaining=[...tasks];round=0;rot=[0,0];
+ ['wheel1','wheel2'].forEach(id=>{$(id).style.transform='rotate(0deg)';$(id).querySelector('strong').textContent='?';});
+ showResult('result1',null);showResult('result2',null);
+ $('round').textContent='Готові? Запускайте обидві рулетки!';
+ renderPool();
+});
+showResult('result1',null);showResult('result2',null);renderPool();
+</script>
+</body>
+</html>
