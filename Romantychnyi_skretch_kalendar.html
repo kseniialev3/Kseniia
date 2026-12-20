@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f0e8"><title>12 маленьких сюрпризів для тебе</title>
+<style>
+:root{--paper:#fff8ef;--ink:#492c31;--rose:#9c3f51;--muted:#82656a;--line:#dec6bb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:#f2e3d8;background-image:radial-gradient(ellipse at 0% 0%,#f8f1e9,transparent 60%),radial-gradient(ellipse at 100% 90%,#ddbbc0,transparent 65%);font-family:Georgia,'Times New Roman',serif;padding:28px 14px 40px}
+main{max-width:1000px;margin:auto;padding:clamp(17px,4vw,42px);background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 60px #6e333716;border-radius:4px}
+header{text-align:center;max-width:690px;margin:auto}.heart{color:var(--rose);font-size:38px;line-height:1}.eyebrow{font:12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin:11px 0 0}h1{font-size:clamp(34px,6.5vw,61px);font-weight:400;line-height:1.02;letter-spacing:-1.9px;margin:16px 0}h1 em{font-weight:400;color:var(--rose)}.intro{font-size:17px;line-height:1.55;color:var(--muted);margin:0 auto 22px;max-width:500px}
+.progress{display:flex;align-items:center;gap:12px;font:12px system-ui,sans-serif;color:var(--muted);margin:26px 0 15px}.track{flex:1;height:4px;background:#eadbd1;border-radius:4px;overflow:hidden}.bar{height:100%;background:var(--rose);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cell{position:relative;aspect-ratio: .92;overflow:hidden;border:1px solid #cfae9e;border-radius:5px;background:#fff9f1;box-shadow:0 3px 8px #8647370b}
+.message{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:14px 10px;background:radial-gradient(ellipse at 50% 0%,#f8e6e5,#fff9f1 75%)}.message .symbol{font-size:24px;color:var(--rose);line-height:1}.message h2{font-size:clamp(16px,2.25vw,22px);font-weight:normal;color:var(--rose);margin:0;line-height:1.16}.message p{font-size:clamp(13px,1.65vw,16px);line-height:1.3;margin:0;overflow-wrap:anywhere}.message .num{position:absolute;left:9px;top:8px;font:10px system-ui,sans-serif;color:#a27d7e}
+.scratch{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:crosshair;display:block;transition:opacity .3s;user-select:none;-webkit-user-select:none}.scratch:focus-visible{outline:3px solid #6b263e;outline-offset:-4px}.cell.open .scratch{opacity:0;pointer-events:none}.cell.open{border-color:#ba8b96}.footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:23px;color:var(--muted);font-size:13px}.reset{font:13px system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--rose);padding:10px 14px;border-radius:4px;cursor:pointer}.reset:hover{background:#f5e6e1}.finished{text-align:center;padding:22px 12px 3px;font-size:23px;color:var(--rose);line-height:1.4}.finished span{display:block;font-size:15px;color:var(--muted);margin-top:5px} [hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.message h2{font-size:20px}.message p{font-size:15px}}@media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.message h2{font-size:clamp(15px,4.5vw,21px)}.message p{font-size:clamp(12px,3.6vw,16px)}.message{padding:12px 9px;gap:6px}.message .symbol{font-size:21px}body{padding:12px 10px 24px}.intro{font-size:15px}.footer{font-size:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="heart" aria-hidden="true">♡</div><div class="eyebrow">Артемці від Ксенії</div><h1>12 маленьких <em>сюрпризів</em></h1><p class="intro">Стирай золотисте покриття пальчиком або мишкою. Під кожною коміркою — дещо від мене для тебе. Відкривай, коли захочеш.</p></header>
+<div class="progress"><span id="count" role="status">Відкрито 0 з 12</span><div class="track" role="progressbar" aria-label="Відкриті комірки" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div id="bar" class="bar"></div></div></div>
+<section id="grid" class="grid" aria-label="Скретч-календар"></section>
+<div id="finished" class="finished" hidden>Кохаю тебе, Артемка! ♥<span>Нехай у нас попереду буде ще безліч приводів для таких сюрпризів.</span></div>
+<div class="footer"><span>Відкриті комірки зберігаються на цьому пристрої.</span><button type="button" class="reset" id="reset">Почати спочатку</button></div>
+</main>
+<script>
+const gifts=[
+['♡','Обійми','Коли зустрінемося, обійматиму тебе стільки, скільки захочеш.'],
+['☕','Ранок удвох','Одного дня влаштуємо лінивий ранок зі сніданком і без поспіху.'],
+['♫','Наша пісня','Обери пісню, під яку ми потанцюємо при наступній зустрічі.'],
+['✦','Твій вибір','Наступне побачення плануєш ти, а я з радістю погоджуся.'],
+['✉','Маленьке зізнання','Серед усіх повідомлень саме від твого я усміхаюся найбільше.'],
+['♥','Поцілунок','Один дуже довгий поцілунок при зустрічі. Збережи його на потім.'],
+['✧','Наша пригода','Обери місце, де ми ще не були, і колись поїдемо туди разом.'],
+['☾','Вечір для нас','Вимкнемо телефони, замовимо піцу й подивимося обраний тобою фільм.'],
+['♡','Твої три питання','Можеш поставити мені три будь-які запитання. Відповім щиро.'],
+['☆','Улюблений спогад','Розкажи мені момент із нашої історії, який хотів би прожити ще раз.'],
+['✿','Мрія на двох','Давай разом придумаємо маленьку традицію, яка буде тільки нашою.'],
+['♥','Ти і я','Навіть коли між нами кілометри, я все одно дуже хочу бути поруч із тобою.']
+];
+const KEY='romantic_scratch_calendar_v1',W=360,H=390;let revealed=new Set();try{const arr=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(arr))revealed=new Set(arr.filter(x=>Number.isInteger(x)&&x>=0&&x<gifts.length))}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...revealed]))}catch(e){}}
+function update(){ $('count').textContent='Відкрито '+revealed.size+' з '+gifts.length;$('bar').style.width=(revealed.size/gifts.length*100)+'%';document.querySelector('.track').setAttribute('aria-valuenow',revealed.size);$('finished').hidden=revealed.size!==gifts.length;}
+function cover(ctx,i){ctx.globalCompositeOperation='source-over';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#d2b186');g.addColorStop(.24,'#f6e2bd');g.addColorStop(.51,'#bda074');g.addColorStop(.75,'#f7e5bd');g.addColorStop(1,'#c6a16e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+let seed=i+31;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+for(let n=0;n<1900;n++){ctx.fillStyle=rnd()>.5?'rgba(255,255,255,0.12)':'rgba(91,60,32,0.08)';ctx.fillRect(rnd()*W,rnd()*H,1+rnd()*3,1+rnd()*2)}
+ctx.strokeStyle='rgba(106,66,40,0.5)';ctx.lineWidth=1.5;ctx.strokeRect(13,13,W-26,H-26);ctx.strokeStyle='rgba(255,250,225,0.7)';ctx.strokeRect(19,19,W-38,H-38);ctx.textAlign='center';ctx.fillStyle='#6a4237';ctx.font='38px Georgia';ctx.fillText('♡',W/2,110);ctx.font='100px Georgia';ctx.fillText(String(i+1).padStart(2,'0'),W/2,228);ctx.font='20px Georgia';ctx.fillText('зітри мене',W/2,284);ctx.font='21px Georgia';ctx.fillText('✧',W/2,325);}
+function isEnough(ctx){const d=ctx.getImageData(0,0,W,H).data;let clear=0,total=0;for(let y=2;y<H;y+=6){for(let x=2;x<W;x+=6){total++;if(d[(y*W+x)*4+3]<32)clear++}}return clear/total>=.49}
+function reveal(i,card,canvas,message){if(revealed.has(i))return;revealed.add(i);card.classList.add('open');canvas.tabIndex=-1;canvas.setAttribute('aria-hidden','true');message.removeAttribute('aria-hidden');save();update()}
+function make(i){const [symbol,title,desc]=gifts[i];const card=document.createElement('article');card.className='cell';const msg=document.createElement('div');msg.className='message';const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');const icon=document.createElement('span');icon.className='symbol';icon.textContent=symbol;const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=desc;msg.append(num,icon,h,p);card.append(msg);const cv=document.createElement('canvas');cv.className='scratch';cv.width=W;cv.height=H;cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Стерти комірку '+(i+1)+' (або натиснути Enter)');card.append(cv);const ctx=cv.getContext('2d',{willReadFrequently:true});if(revealed.has(i)){card.classList.add('open');cv.tabIndex=-1;cv.setAttribute('aria-hidden','true')}else{msg.setAttribute('aria-hidden','true');cover(ctx,i)}
+let drawing=false,last=null,stamp=0;
+function point(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function erase(a,b){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=77;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.beginPath();ctx.arc(b.x,b.y,38.5,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}
+function check(){if(!revealed.has(i)&&isEnough(ctx)){drawing=false;reveal(i,card,cv,msg)}}
+cv.addEventListener('pointerdown',e=>{if(revealed.has(i)||e.button!==0)return;e.preventDefault();drawing=true;cv.setPointerCapture(e.pointerId);last=point(e);erase(last,last);check()});
+cv.addEventListener('pointermove',e=>{if(!drawing||revealed.has(i))return;e.preventDefault();const next=point(e);erase(last,next);last=next;if(performance.now()-stamp>120){stamp=performance.now();check()}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(event,()=>{if(drawing){drawing=false;check()}});
+cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(i,card,cv,msg)}});
+return card}
+function render(){ $('grid').replaceChildren(...gifts.map((_,i)=>make(i)));update()}
+$('reset').onclick=()=>{if(revealed.size&&!confirm('Закрити всі комірки й почати знову?'))return;revealed.clear();save();render()};render();
+</script></body></html>
