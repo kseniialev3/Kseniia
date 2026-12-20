@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Наш маленький всесвіт ✦</title>
+<style>
+:root{--gold:#f3d99c;--rose:#e9a9c4;--ink:#f5edf8;--muted:#c3b6d4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#070b20;color:var(--ink);font-family:Georgia,serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:min(960px,100%);margin:auto;padding:25px 18px 35px}
+header{text-align:center;padding:20px 8px 18px;text-shadow:0 2px 15px #05091c}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(39px,7vw,68px);font-weight:normal;margin:12px 0}
+.lead{max-width:650px;margin:auto;color:#d0c7df;font-size:16px;line-height:1.7}
+.hint{font:12px Arial,sans-serif;color:#c8bddb;margin-top:16px}
+.panel{margin:18px auto 0;background:#101630c9;border:1px solid #b5a0d355;border-radius:23px;padding:18px;backdrop-filter:blur(12px);box-shadow:0 15px 60px #0006}
+.top{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.pill{border:1px solid #b9a5d35a;border-radius:30px;padding:8px 13px;color:#e8dff2;font:12px Arial,sans-serif;background:#22244299}
+.skyarea{height:min(46vh,390px);min-height:260px;position:relative;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#27335d88,transparent 65%),linear-gradient(#090f2b,#121631 70%,#1a2342);border:1px solid #9a91c344}
+.star{position:absolute;border:0;background:transparent;color:#fff8cf;cursor:pointer;padding:8px;font-size:clamp(20px,3vw,30px);line-height:1;filter:drop-shadow(0 0 7px #fff2a9);transform:translate(-50%,-50%);transition:transform .2s,filter .2s}
+.star:hover,.star:focus{transform:translate(-50%,-50%) scale(1.45);filter:drop-shadow(0 0 14px #ffe7a1);outline:none}
+.star.seen{color:#f2aeca;filter:drop-shadow(0 0 9px #e99bbb)}
+.star:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #f5d9a855;animation:pulse 2.5s infinite}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.2}}
+.constellation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.constellation line{stroke:#d7c7f4;stroke-width:1.1;opacity:.45;stroke-dasharray:3 5}
+.card{margin-top:16px;text-align:center;min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:17px;border-radius:17px;background:linear-gradient(145deg,#222442,#151a35);border:1px solid #b6a0d344}
+.card h2{font-size:22px;font-weight:normal;color:var(--gold);margin:0 0 10px}
+.card p{max-width:620px;margin:0;color:#eee7f4;font-size:17px;line-height:1.7}
+.card small{color:#bcb0cf;font:12px Arial,sans-serif;margin-top:9px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+button.action{border:1px solid #d5b9d0;background:linear-gradient(135deg,#e9c5d7,#c995b8);color:#34213c;border-radius:13px;padding:11px 17px;font:bold 13px Arial,sans-serif;cursor:pointer}
+button.secondary{background:#202440;color:#eee6f4;border-color:#7d719d}
+footer{text-align:center;color:#aaa1c2;font:12px Arial,sans-serif;margin-top:19px}
+@media(max-width:560px){main{padding:15px 10px 25px}.panel{padding:11px}.skyarea{height:340px}.card p{font-size:15px}}
+</style></head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<header>
+<div class="kicker">десь між мільярдами зірок є ми</div>
+<h1>Наш маленький всесвіт ✦</h1>
+<p class="lead">У кожної зірки є своє послання для тебе. Торкайся їх, відкривай маленькі секрети й збирай наше сузір’я. Можливо, серед усіх галактик найважливіша — та, де є ми двоє.</p>
+<p class="hint">✧ Натискай на зірки, щоб відкривати послання ✧</p>
+</header>
+<section class="panel">
+<div class="top"><span class="pill" id="count">Відкрито зірок: 0 / 10</span><span class="pill">✦ Особиста галактика</span></div>
+<div class="skyarea" id="skyarea">
+<svg class="constellation" viewBox="0 0 100 100" preserveAspectRatio="none">
+<line x1="12" y1="28" x2="29" y2="18"/><line x1="29" y1="18" x2="44" y2="38"/><line x1="44" y1="38" x2="63" y2="23"/><line x1="63" y1="23" x2="82" y2="39"/>
+<line x1="22" y1="72" x2="39" y2="57"/><line x1="39" y1="57" x2="58" y2="74"/><line x1="58" y1="74" x2="77" y2="62"/>
+</svg>
+</div>
+<div class="card" aria-live="polite">
+<h2 id="messageTitle">Обери свою першу зірку ✨</h2>
+<p id="message">У цьому небі заховано 10 послань. Кожне з них — маленька частинка того, що я хочу тобі сказати.</p>
+<small id="messageSub">Зірки чекають, коли ти їх відкриєш.</small>
+</div>
+<div class="actions">
+<button class="action" id="random">Обрати випадкову зірку ✦</button>
+<button class="action secondary" id="reset">Почати спочатку</button>
+</div>
+</section>
+<footer>Навіть якби я могла загадати будь-яке бажання на падаючу зірку — загадала б нас. ♡</footer>
+</main>
+<script>
+const messages=[
+["Перша зустріч","Серед усіх випадковостей моєю найулюбленішою стала та, що привела мене до тебе.","Зірка № 1"],
+["Ти — мій спокій","Навіть коли ми в різних країнах, думка про тебе робить відстань трохи меншою.","Зірка № 2"],
+["Наші пригоди","Хочу ще багато міст, доріг, спонтанних прогулянок і моментів, коли ми просто губимося в новому місці — але разом.","Зірка № 3"],
+["Маленьке бажання","Якби зараз можна було переміститися в будь-яке місце, я б обрала те, де ти поруч.","Зірка № 4"],
+["Твоя усмішка","Є речі, які здатні зробити мій день кращим. Твоя усмішка — одна з них.","Зірка № 5"],
+["Наш затишок","Мені подобаються і наші насичені дні, і ті, коли ми просто лежимо поруч і нікуди не поспішаємо.","Зірка № 6"],
+["Мій вибір","Я обираю тебе не лише в найкращі дні. Я обираю нас — справжніх, різних і часом трохи смішних.","Зірка № 7"],
+["Попереду","У нас ще стільки всього попереду: нові місця, спільні плани, жарти, фото й історії, які поки навіть не вигадані.","Зірка № 8"],
+["Трохи магії","Мені не потрібна магія, щоб вірити в особливе. Достатньо того, що сталося між нами.","Зірка № 9"],
+["Найголовніша зірка","Серед безмежного всесвіту я знайшла свою людину. І це ти. Я тебе кохаю. ❤️","Зірка № 10"]
+];
+const area=document.getElementById('skyarea'),opened=new Set(),buttons=[];
+const positions=[[12,28],[29,18],[44,38],[63,23],[82,39],[22,72],[39,57],[58,74],[77,62],[90,15]];
+function openStar(i){
+ if(!opened.has(i)){opened.add(i);buttons[i].classList.add('seen');}
+ document.getElementById('messageTitle').textContent=messages[i][0];
+ document.getElementById('message').textContent=messages[i][1];
+ document.getElementById('messageSub').textContent=messages[i][2];
+ document.getElementById('count').textContent=`Відкрито зірок: ${opened.size} / 10`;
+ if(opened.size===10){document.getElementById('messageTitle').textContent='Ти зібрав наше сузір’я! ✨';document.getElementById('message').textContent='У кожної зірки було своє послання, але всі вони про одне: як сильно я тебе кохаю. Мій улюблений всесвіт — це ми.';document.getElementById('messageSub').textContent='Усі 10 зірок знайдено. Загадай бажання — нехай воно буде про нас. ♡';}
+}
+positions.forEach((p,i)=>{
+ const b=document.createElement('button');b.className='star';b.type='button';b.textContent='✦';b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.setAttribute('aria-label','Відкрити зірку '+(i+1));b.addEventListener('click',()=>openStar(i));area.appendChild(b);buttons.push(b);
+});
+document.getElementById('random').addEventListener('click',()=>{
+ const remaining=messages.map((_,i)=>i).filter(i=>!opened.has(i));
+ const i=remaining.length?remaining[Math.floor(Math.random()*remaining.length)]:Math.floor(Math.random()*messages.length);
+ openStar(i);
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ opened.clear();buttons.forEach(b=>b.classList.remove('seen'));
+ document.getElementById('count').textContent='Відкрито зірок: 0 / 10';
+ document.getElementById('messageTitle').textContent='Обери свою першу зірку ✨';
+ document.getElementById('message').textContent='У цьому небі заховано 10 послань. Кожне з них — маленька частинка того, що я хочу тобі сказати.';
+ document.getElementById('messageSub').textContent='Зірки чекають, коли ти їх відкриєш.';
+});
+// Ambient stars canvas
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(170,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.65+.2,s:Math.random()*.012+.003}));}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>.9||s.a<.18)s.s*=-1;ctx.fillStyle=`rgba(231,224,255,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+</script></body></html>
