@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Наша романтична пригода ♡</title>
+<style>
+:root{--wine:#51283e;--wine2:#75435b;--rose:#d88da7;--pink:#f5dce5;--cream:#fffaf6;--gold:#e8c894;--ink:#4a3040;--muted:#947985}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 0,#f4d9e3 0,transparent 34%),radial-gradient(circle at 95% 95%,#ead3df 0,transparent 30%),linear-gradient(145deg,#fffaf7,#f7edf1);font-family:Georgia,serif;color:var(--ink)}
+main{width:min(1000px,100%);margin:auto}
+header{text-align:center;padding:18px 8px 22px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a47789}
+h1{font-size:clamp(36px,7vw,60px);font-weight:normal;margin:12px 0 8px}
+.lead{max-width:680px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
+.panel{background:#fffdfbf2;border:1px solid #ead5de;border-radius:25px;padding:clamp(14px,3vw,27px);box-shadow:0 20px 60px #71465b18;margin-bottom:17px}
+.top{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pill{font:12px Arial,sans-serif;color:#71475a;border:1px solid #ead2dc;background:#fff4f7;border-radius:25px;padding:8px 13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.tile{position:relative;aspect-ratio:1;border:1px solid #e4c4d0;border-radius:13px;background:linear-gradient(145deg,#fff8f8,#f4e2e8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px;gap:4px;color:#674458;box-shadow:0 3px 8px #73465b12}
+.tile .num{font:11px Arial,sans-serif;color:#a27d8b;position:absolute;top:5px;left:7px}
+.tile .ico{font-size:clamp(18px,3vw,27px)}
+.tile .name{font-size:clamp(9px,1.3vw,12px);line-height:1.2}
+.tile.start{background:linear-gradient(145deg,#f4d9e4,#e6b8c9)}
+.tile.finish{background:linear-gradient(145deg,#f5e3bf,#e8c98e);border-color:#d6b36e}
+.tile.active{outline:3px solid #b86f8a;outline-offset:1px;box-shadow:0 0 0 5px #edcbd7}
+.token{position:absolute;bottom:4px;right:5px;font-size:16px;filter:drop-shadow(0 1px 1px #fff)}
+.token.second{right:auto;left:5px}
+.side{background:linear-gradient(155deg,#563148,#3d2638);border-radius:20px;padding:19px;color:#fff5f3;min-height:365px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.side h2{font-size:22px;font-weight:normal;color:#f5d5df;margin:2px 0 8px}
+.turn{font:12px Arial,sans-serif;color:#e6bdca;margin-bottom:12px}
+.die{width:76px;height:76px;border-radius:18px;background:linear-gradient(145deg,#fffaf6,#f2dce4);color:#61364d;display:grid;place-items:center;font:48px Arial,sans-serif;box-shadow:0 7px 18px #24121e66;margin:8px auto 13px}
+button{cursor:pointer}
+.roll{border:0;border-radius:13px;padding:13px 22px;background:linear-gradient(135deg,#f1c9d6,#d98fa8);color:#4a2639;font:bold 14px Arial,sans-serif}
+.roll:disabled{opacity:.5;cursor:wait}
+.event{font-size:17px;line-height:1.65;color:#fff0f2;min-height:135px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.event small{font:12px/1.5 Arial,sans-serif;color:#d8b9c5;margin-top:9px}
+.next{border:1px solid #9d6d83;background:#684158;color:#fff0f3;border-radius:12px;padding:11px 15px;font:13px Arial,sans-serif;margin-top:8px}
+.next:disabled{opacity:.4;cursor:not-allowed}
+.rules{font:12px/1.6 Arial,sans-serif;color:#d7b8c4;margin-top:14px}
+.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:13px;font:12px Arial,sans-serif;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.bottom{text-align:center;color:var(--muted);font:12px Arial,sans-serif;line-height:1.6}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.side{min-height:330px}.board{gap:4px}.tile{border-radius:8px}.tile .name{font-size:9px}.tile .num{top:3px;left:4px;font-size:9px}}
+@media(max-width:380px){body{padding:9px}.board{gap:3px}.tile .ico{font-size:17px}.tile .name{font-size:8px}}
+</style></head>
+<body><main>
+<header><div class="kicker">гра для двох · один спільний маршрут</div><h1>Наша романтична пригода ♡</h1>
+<p class="lead">Кидайте кубик, рухайтеся ігровим полем та виконуйте завдання. На кожній зупинці — запитання, маленька пригода або привід сказати щось приємне. Фініш — лише початок нових спогадів. 💗</p></header>
+<section class="panel">
+<div class="top"><span class="pill">🎲 30 клітинок</span><span class="pill" id="round">Хід 1</span><span class="pill" id="position">Ви на старті</span></div>
+<div class="layout">
+ <div><div class="board" id="board"></div><div class="legend"><span>💗 — романтика</span><span>💬 — запитання</span><span>✨ — завдання</span><span>🎁 — сюрприз</span></div></div>
+ <aside class="side">
+  <h2 id="turnTitle">Ваш спільний хід</h2><div class="turn" id="turnText">Гравець 1 — твій кидок</div>
+  <div class="die" id="die">⚄</div>
+  <button class="roll" id="roll">Кинути кубик 🎲</button>
+  <div class="event" id="event">Натисніть на кубик, щоб зробити перший хід. Нехай удача буде на боці кохання!<small>Грайте по черзі на одному пристрої.</small></div>
+  <button class="next" id="next" disabled>Наступний гравець</button>
+  <div class="rules">Як грати: кидайте кубик по черзі. Фішка рухається вперед, а після зупинки відкривається картка клітинки. Якщо випав фініш — дочекайтеся свого особливого фіналу.</div>
+ </aside>
+</div>
+</section>
+<p class="bottom">Не змагайтеся одне з одним — ваша команда завжди перемагає. ❤️</p>
+</main>
+<script>
+const tiles=[
+["🚩","Старт","start"],["💬","Запитання","question"],["✨","Завдання","task"],["💗","Романтика","romance"],["🎁","Сюрприз","surprise"],["💬","Запитання","question"],
+["✨","Завдання","task"],["🌙","Мрії","question"],["💗","Романтика","romance"],["🎲","На удачу","task"],["💬","Запитання","question"],["🎁","Сюрприз","surprise"],
+["✨","Завдання","task"],["💗","Романтика","romance"],["💬","Запитання","question"],["🌍","Пригода","task"],["🎁","Сюрприз","surprise"],["💬","Запитання","question"],
+["💗","Романтика","romance"],["✨","Завдання","task"],["💬","Запитання","question"],["🧸","Затишок","task"],["🎁","Сюрприз","surprise"],["💗","Романтика","romance"],
+["💬","Запитання","question"],["✨","Завдання","task"],["🌹","Ніжність","romance"],["🎁","Сюрприз","surprise"],["💬","Запитання","question"],["🏆","Фініш","finish"]
+];
+const cards={
+question:[
+"Який наш спільний спогад ти хотів би пережити ще раз — і чому?",
+"Що в мені змушує тебе усміхатися навіть на відстані?",
+"Яку нашу маленьку традицію ти хотів би зберегти на все життя?",
+"Який момент ти зрозумів: «Так, це моя людина»?",
+"Яку подорож ти мрієш здійснити зі мною?",
+"Що для тебе означає ідеальний день удвох?",
+"Яка моя риса характеру робить нас хорошою командою?",
+"Який звичайний момент поруч зі мною ти цінуєш найбільше?",
+"Що ти хотів би спробувати разом уперше?",
+"Який комплімент ти давно хотів мені сказати?",
+"Що допомагає тобі відчувати мою любов, коли ми далеко?",
+"Яке наше побачення ти хотів би повторити?"
+],
+task:[
+"Обійміть одне одного щонайменше на 20 секунд.",
+"По черзі назвіть три речі, за які ви вдячні одне одному.",
+"Вигадайте назву для вашої наступної спільної пригоди.",
+"Зробіть спільне фото просто зараз — навіть якщо ви на відеозв'язку.",
+"Один із вас має придумати іншому маленький сюрприз на наступну зустріч.",
+"Скажіть одне одному по одному щирому компліменту.",
+"Виберіть пісню, яка могла б бути саундтреком ваших стосунків.",
+"Придумайте нову традицію, яку будете повторювати під час кожної зустрічі.",
+"Тримайтеся за руки одну хвилину й просто побудьте поруч.",
+"Згадайте найсмішніший момент ваших стосунків і розкажіть його так, ніби це кіно.",
+"Заплануйте одну маленьку спільну пригоду на найближчий місяць.",
+"Поцілуйте одне одного або надішліть повітряний поцілунок через екран."
+],
+romance:[
+"Романтичний бонус: кожен називає одну річ, яку хоче частіше робити разом.",
+"Час для ніжності: скажіть, за що ви закохуєтеся одне в одного знову.",
+"Ваш бонус — обрати дату для наступного побачення.",
+"Згадайте перший поцілунок. Які емоції повертаються?",
+"Придумайте одне одному миле прізвисько, яке буде тільки вашим."
+],
+surprise:[
+"Сюрприз! Наступну спільну вечерю обирає той, хто зараз не кидав кубик.",
+"Сюрприз! Кожен загадує одне бажання для вашого наступного побачення.",
+"Сюрприз! Обміняйтеся голосовими повідомленнями з трьома словами «я тебе кохаю».",
+"Сюрприз! Оберіть фільм, який подивитеся разом найближчим вечором.",
+"Сюрприз! Ви отримали право на одне «так» до милого спільного плану — якщо обом комфортно."
+],
+finish:["Ви дійшли до фінішу! Ваш приз — обійми, поцілунок і домовленість про наступну пригоду. ❤️"]
+};
+const board=document.getElementById('board'),die=document.getElementById('die');
+let positions=[0,0],player=0,turn=1,rolling=false,awaiting=false,seen={};
+const dice=["⚀","⚁","⚂","⚃","⚄","⚅"];
+function render(){
+ board.innerHTML="";
+ tiles.forEach((t,i)=>{
+  const d=document.createElement('div');d.className='tile '+(t[2]==='start'?'start':t[2]==='finish'?'finish':'');
+  if(positions.includes(i)&&i!==0){d.classList.add('active')}
+  d.innerHTML=`<span class="num">${i+1}</span><span class="ico">${t[0]}</span><span class="name">${t[1]}</span>`;
+  if(positions[0]===i)d.innerHTML+=`<span class="token" title="Гравець 1">💗</span>`;
+  if(positions[1]===i)d.innerHTML+=`<span class="token second" title="Гравець 2">💙</span>`;
+  board.appendChild(d);
+ });
+ document.getElementById('round').textContent='Хід '+turn;
+ document.getElementById('position').textContent=`💗 ${positions[0]+1}/30 · 💙 ${positions[1]+1}/30`;
+ document.getElementById('turnText').textContent=`Гравець ${player+1} — ${awaiting?'твоя черга завершена':'твій кидок'}`;
+}
+function drawCard(type){
+ const arr=cards[type]||cards.question;
+ const unused=arr.map((v,i)=>({v,i})).filter(x=>!seen[type]?.includes(x.i));
+ if(!seen[type])seen[type]=[];
+ if(!unused.length)seen[type]=[];
+ const pool=unused.length?unused:arr.map((v,i)=>({v,i}));
+ const choice=pool[Math.floor(Math.random()*pool.length)];
+ seen[type].push(choice.i);
+ return choice.v;
+}
+function roll(){
+ if(rolling||awaiting)return;
+ rolling=true;document.getElementById('roll').disabled=true;
+ let ticks=0;const interval=setInterval(()=>{
+  die.textContent=dice[Math.floor(Math.random()*6)];ticks++;
+  if(ticks>12){clearInterval(interval);const n=Math.floor(Math.random()*6)+1;die.textContent=dice[n-1];const old=positions[player];positions[player]=Math.min(29,old+n);rolling=false;awaiting=true;
+   const tile=tiles[positions[player]],type=tile[2];let msg=drawCard(type);
+   if(positions[player]===29)msg=cards.finish[0];
+   document.getElementById('turnTitle').textContent=tile[1]==='Фініш'?'Фініш! 🏆':'Клітинка '+(positions[player]+1)+' · '+tile[1];
+   document.getElementById('event').innerHTML=`${msg}<small>Випало ${n}. Ви перейшли з клітинки ${old+1} на ${positions[player]+1}.</small>`;
+   document.getElementById('roll').disabled=true;document.getElementById('next').disabled=false;
+   render();
+  }
+ },85);
+}
+function next(){
+ if(!awaiting)return;
+ if(positions.every(p=>p>=29)){
+  document.getElementById('event').innerHTML='Ви разом пройшли весь маршрут! Нехай це буде лише одна з багатьох ваших спільних пригод. ❤️<small>Натисніть «Почати спочатку», щоб зіграти ще раз.</small>';
+  document.getElementById('next').disabled=true;return;
+ }
+ player=1-player;turn++;awaiting=false;
+ document.getElementById('turnTitle').textContent='Ваш спільний хід';
+ document.getElementById('event').textContent='Ваш хід завершено. Передайте кубик наступному гравцю.';
+ document.getElementById('roll').disabled=false;document.getElementById('next').disabled=true;render();
+}
+function restartGameState(){
+ positions=[0,0];player=0;turn=1;rolling=false;awaiting=false;seen={};die.textContent='⚄';
+ document.getElementById('turnTitle').textContent='Ваш спільний хід';
+ document.getElementById('event').innerHTML='Натисніть на кубик, щоб зробити перший хід. Нехай удача буде на боці кохання!<small>Грайте по черзі на одному пристрої.</small>';
+ document.getElementById('roll').disabled=false;document.getElementById('next').disabled=true;render();
+}
+document.getElementById('roll').addEventListener('click',roll);
+document.getElementById('next').addEventListener('click',next);
+const restart=document.createElement('button');restart.className='next';restart.textContent='Почати спочатку';restart.style.marginTop='8px';restart.addEventListener('click',restartGame);
+function restartGame(){restartGameState()}
+document.querySelector('.side').appendChild(restart);
+render();
+</script></body></html>
