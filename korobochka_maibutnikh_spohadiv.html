@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Коробочка майбутніх спогадів</title>
+<style>
+:root{--ink:#493b35;--rose:#b87979;--rose2:#e9caca;--cream:#fffaf4;--sage:#9da994;--gold:#c7a56b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:26px 15px 45px;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 8%,#f5dfd9 0,transparent 30%),radial-gradient(circle at 90% 80%,#e4e8dc 0,transparent 30%),#f8f1e9}
+.wrap{max-width:920px;margin:auto}
+header{text-align:center;padding:26px 12px 20px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9b7771}
+h1{font-size:clamp(36px,7vw,62px);font-weight:normal;line-height:1.08;margin:14px 0 10px;color:#684d49}
+h1 span{color:var(--rose)}
+.subtitle{font-size:16px;line-height:1.7;color:#806e65;max-width:610px;margin:0 auto}
+.box{background:rgba(255,250,244,.88);border:1px solid #ead9cf;border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 50px #79584a18}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.tag{font:10px Arial,sans-serif;letter-spacing:2px;color:#a77a72;text-transform:uppercase}
+.count{font:12px Arial,sans-serif;color:#8d7770}
+.progress{height:7px;background:#efe2dc;border-radius:20px;overflow:hidden;margin:0 0 25px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#c98f8e,#d9b77e);transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan{display:flex;gap:12px;align-items:flex-start;padding:15px 14px;border:1px solid #eadbd2;border-radius:15px;background:#fffdfa;min-height:94px;transition:.2s}
+.plan:hover{transform:translateY(-2px);box-shadow:0 8px 20px #79584a12}
+.plan.done{background:#f2f4ed;border-color:#cbd3c3}
+.num{flex:0 0 29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#f2e1dc;color:#a66f70;font:12px Arial,sans-serif}
+.plan.done .num{background:#dce5d7;color:#60745e}
+.plan label{display:block;cursor:pointer;line-height:1.45;font-size:15px}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan label strong{display:block;font-weight:normal;color:#604a44;margin-bottom:4px}
+.plan label small{display:block;color:#9a8880;font:11px Arial,sans-serif;line-height:1.4}
+.plan.done label strong{text-decoration:line-through;color:#82907e}
+.footer{text-align:center;padding:24px 8px 0}
+.footer p{color:#927c72;line-height:1.6;font-size:14px}
+button{border:1px solid #c99b96;background:#b77d7c;color:white;padding:12px 20px;border-radius:30px;font:12px Arial,sans-serif;letter-spacing:.7px;cursor:pointer;margin:5px}
+button.secondary{background:transparent;color:#966b69}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.signature{margin-top:18px;color:#b27e7c;font-size:23px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.plan{min-height:78px}header{padding-top:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">для нас двох · попереду ще стільки всього</div>
+  <h1>Коробочка <span>майбутніх</span><br>спогадів</h1>
+  <p class="subtitle">Тут зібрані 30 маленьких і великих пригод, які ми ще маємо пережити разом. Обирай будь-яку, став позначку — і перетворюймо плани на наші історії. ♡</p>
+</header>
+<section class="box">
+  <div class="toprow"><span class="tag">30 причин сказати «пам’ятаєш?»</span><span class="count" id="count">Виконано: 0 / 30</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="grid" id="plans"></div>
+  <div class="footer">
+    <p id="message">Нехай кожна позначка стане ще одним спогадом, який захочеться берегти.</p>
+    <button class="secondary" onclick="resetPlans()">Скинути позначки</button>
+    <div class="signature">Наше найкраще — ще попереду ♡</div>
+  </div>
+</section>
+</main>
+<script>
+const plans=[
+["Влаштувати день без жодних планів","Просто бути поруч, обійматися й нікуди не поспішати.","затишний день"],
+["Поїхати в незнайоме місто на один день","Обрати напрямок майже навмання й дослідити його удвох.","маленька подорож"],
+["Зустріти світанок разом","Знайти гарне місце, взяти каву й дочекатися першого сонця.","романтика"],
+["Приготувати вечерю з трьох страв","Розподілити обов’язки, увімкнути музику й не боятися кулінарного хаосу.","домашній вечір"],
+["Зняти номер із красивим краєвидом","Провести там цілий вечір, ніби ми у власному маленькому світі.","втеча удвох"],
+["Влаштувати спонтанну поїздку без маршруту","Зупинятися там, де сподобається, і вирішувати все на ходу.","пригода"],
+["Зробити фотосесію тільки для себе","Без постановки — просто зберегти нас такими, якими ми є.","наша історія"],
+["Провести цілий день біля води","Море, озеро чи річка — головне, щоб разом.","літній план"],
+["Сходити на побачення в ошатному одязі","Ніби це наше перше побачення, тільки ми вже знаємо одне одного краще.","особливий вечір"],
+["Знайти місце, куди захочеться повертатися","Нашу маленьку традиційну локацію для двох.","наше місце"],
+["Влаштувати домашній кінотеатр","Плед, смаколики, фільм і право обирати наступний.","затишний вечір"],
+["Побачити зорепад разом","Знайти темне небо, загадати бажання й не поспішати додому.","під зорями"],
+["Спробувати заняття, якого не робили раніше","Танці, гончарство, скеледром або щось зовсім несподіване.","новий досвід"],
+["Зібрати плейлист наших пісень","Додати треки, які нагадують про моменти й людей, важливих для нас.","музика пам’яті"],
+["Влаштувати пікнік у незвичному місці","Взяти щось смачне, плед і втекти від метушні.","пікнік"],
+["Провести вихідні в горах","Більше краєвидів, прогулянок і часу тільки для нас.","велика подорож"],
+["Зробити капсулу часу","Покласти всередину листи, фото й дрібниці та домовитися відкрити через кілька років.","послання в майбутнє"],
+["Навчитися разом чогось нового","Обрати навичку й пройти шлях від перших невдалих спроб до результату.","командна робота"],
+["Влаштувати вечір настільних ігор","Грати до пізньої ночі, сперечатися про правила й багато сміятися.","ігровий вечір"],
+["Побачити нову країну разом","Пройтися незнайомими вулицями й привезти додому спільну історію.","подорож мрії"],
+["Зробити одне одному сюрприз без приводу","Не чекати свята, а просто нагадати, як сильно хочеться тішити одне одного.","маленьке диво"],
+["Провести день, досліджуючи місто пішки","Зайти в кав’ярню, загубитися в провулках і знайти щось цікаве.","міський квест"],
+["Влаштувати вечерю просто неба","Гірлянди, смачна їжа й довгі розмови.","теплий вечір"],
+["Разом скласти карту наших мандрівок","Позначити місця, де вже були, і ті, куди ще обов’язково поїдемо.","спільні мрії"],
+["Зробити альбом наших найкращих моментів","Додати фото, квитки, підписи й смішні історії, зрозумілі тільки нам.","альбом спогадів"],
+["Провести день у спа або термах","Відпочити, розслабитися й нікуди не поспішати.","релакс"],
+["Влаштувати нічну прогулянку","Гуляти містом, говорити про все на світі й не помічати часу.","після заходу сонця"],
+["Посадити разом рослину або дерево","Доглядати за ним і спостерігати, як воно росте разом із нашими спогадами.","символ нашого часу"],
+["Здійснити одну давню мрію кожного","По черзі обрати бажання, яке інший допоможе втілити.","мрії збуваються"],
+["Написати листи собі в майбутнє","Описати, якими ми є зараз, чого хочемо й що обіцяємо не забути.","для майбутніх нас"]
+];
+const root=document.getElementById('plans');
+plans.forEach((p,i)=>{
+ const el=document.createElement('div');el.className='plan';el.id='p'+i;
+ const cb=document.createElement('input');cb.type='checkbox';cb.id='c'+i;
+ cb.addEventListener('change',()=>{el.classList.toggle('done',cb.checked);update()});
+ const num=document.createElement('div');num.className='num';num.textContent=String(i+1).padStart(2,'0');
+ const label=document.createElement('label');label.htmlFor=cb.id;
+ const strong=document.createElement('strong');strong.textContent=p[0];
+ const small=document.createElement('small');small.textContent=p[1]+' · '+p[2];
+ label.append(strong,small);el.append(cb,num,label);root.append(el);
+});
+function update(){const n=plans.filter((_,i)=>document.getElementById('c'+i).checked).length;document.getElementById('count').textContent=`Виконано: ${n} / 30`;document.getElementById('bar').style.width=(n/30*100)+'%';document.getElementById('message').textContent=n===30?'Усі 30 планів стали нашими спогадами. І це лише початок. ❤️':n>0?`У нас уже є ${n} спільних спогадів у цій коробочці. Попереду ще стільки всього!`:'Нехай кожна позначка стане ще одним спогадом, який захочеться берегти.'}
+function resetPlans(){document.querySelectorAll('.plan input').forEach(x=>{x.checked=false;x.parentElement.classList.remove('done')});update()}
+</script>
+</body></html>
