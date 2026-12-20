@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Меню бажань ♡</title>
+<style>
+:root{--ink:#49323d;--muted:#927984;--rose:#bd788f;--rose2:#e7b8c6;--cream:#fffaf7;--line:#efdde3}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;min-height:100vh;background:radial-gradient(circle at 8% 5%,#f7e0e7,transparent 32%),radial-gradient(circle at 95% 95%,#f0dce5,transparent 30%),linear-gradient(135deg,#fffaf7,#f8eef1);font-family:Georgia,serif;color:var(--ink)}
+main{width:min(850px,100%);margin:auto}
+header{text-align:center;padding:22px 10px 26px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:normal;font-size:clamp(39px,7vw,60px);margin:13px 0 8px;line-height:1}
+.sub{font-size:17px;color:var(--muted);line-height:1.65;max-width:570px;margin:0 auto}
+.card{background:#fffdfbf2;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 55px #75475a14;margin-bottom:18px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.section-head h2{font-size:25px;font-weight:normal;margin:0}
+.count{font:12px Arial,sans-serif;color:var(--muted);background:#fff4f6;border:1px solid var(--line);padding:7px 11px;border-radius:20px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.wish{border:1px solid #efdee4;background:#fff9f8;border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);min-height:92px;transition:.18s;display:flex;gap:10px;align-items:flex-start}
+.wish:hover{border-color:#d5a0b1;transform:translateY(-1px)}
+.wish.selected{background:#f9e9ee;border:1.5px solid #bd788f;box-shadow:inset 0 0 0 1px #bd788f}
+.emoji{font-size:24px;line-height:1.2}
+.wish strong{display:block;font-size:16px;font-weight:normal;margin-bottom:5px}
+.wish small{display:block;color:var(--muted);font:12px/1.45 Arial,sans-serif}
+.wish .tick{margin-left:auto;color:var(--rose);font:18px Arial,sans-serif;opacity:0}
+.wish.selected .tick{opacity:1}
+textarea{width:100%;min-height:82px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px;background:#fffaf9;color:var(--ink);font:15px Georgia,serif;outline:none}
+textarea:focus{border-color:var(--rose)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+button.action{border:0;border-radius:14px;padding:14px 20px;background:linear-gradient(135deg,#c98199,#a85f7b);color:white;font:14px Arial,sans-serif;cursor:pointer}
+button.action.secondary{background:#f7e9ed;color:#71495a;border:1px solid var(--line)}
+button.action:disabled{opacity:.45;cursor:not-allowed}
+.note{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0 0}
+.receipt{display:none;animation:fade .35s}
+.receipt.show{display:block}
+.receipt-inner{border:1px dashed #d8a6b6;border-radius:18px;padding:22px;background:linear-gradient(160deg,#fffaf8,#fff1f4)}
+.receipt h2{text-align:center;font-weight:normal;font-size:30px;margin:5px 0 6px}
+.receipt .date{text-align:center;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px}
+.receipt ul{list-style:none;padding:0;margin:20px 0}
+.receipt li{padding:10px 2px;border-bottom:1px solid #f0dfe4;font-size:16px;display:flex;gap:10px}
+.receipt li span:first-child{flex:1}
+.receipt .closing{text-align:center;line-height:1.7;color:#765966;font-size:17px}
+.footer{text-align:center;color:#a48b95;font:12px Arial,sans-serif;margin:22px 0 5px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:560px){body{padding:12px}.grid{grid-template-columns:1fr}.wish{min-height:76px}.section-head h2{font-size:22px}}
+</style></head>
+<body><main>
+<header><div class="kicker">для нас двох · без терміну придатності</div>
+<h1>Меню бажань ♡</h1>
+<p class="sub">Тут немає правильного вибору. Обирай те, чого хочеться нам разом — маленькі радощі, великі пригоди й моменти, які стануть нашими спогадами.</p></header>
+
+<section class="card">
+ <div class="section-head"><h2>💕 Романтика</h2><span class="count">обирай скільки хочеш</span></div>
+ <div class="grid" id="romance">
+  <button class="wish" data-id="r1"><span class="emoji">🌅</span><span><strong>Зустріти разом світанок</strong><small>Кава, ковдра й тільки ми.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="r2"><span class="emoji">🕯️</span><span><strong>Влаштувати романтичну вечерю</strong><small>Красиво накрити стіл і нікуди не поспішати.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="r3"><span class="emoji">💌</span><span><strong>Написати одне одному листи</strong><small>Залишити слова, до яких захочеться повертатися.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="r4"><span class="emoji">🌌</span><span><strong>Побачити зорепад</strong><small>Загадати бажання під одним небом.</small></span><span class="tick">♡</span></button>
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-head"><h2>🧸 Затишок удвох</h2></div>
+ <div class="grid">
+  <button class="wish" data-id="c1"><span class="emoji">🍿</span><span><strong>Влаштувати марафон фільмів</strong><small>Плед, смаколики й обійми.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="c2"><span class="emoji">🥞</span><span><strong>Приготувати сніданок разом</strong><small>Навіть якщо кухня перетвориться на хаос.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="c3"><span class="emoji">💆</span><span><strong>Зробити одне одному масаж</strong><small>Без поспіху й за взаємною домовленістю.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="c4"><span class="emoji">📵</span><span><strong>День тільки для нас</strong><small>Відкласти телефони й бути поруч.</small></span><span class="tick">♡</span></button>
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-head"><h2>🌍 Пригоди</h2></div>
+ <div class="grid">
+  <button class="wish" data-id="a1"><span class="emoji">🚗</span><span><strong>Поїхати в спонтанну подорож</strong><small>Обрати напрямок і вирушити назустріч пригодам.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="a2"><span class="emoji">🏙️</span><span><strong>Дослідити незнайоме місто</strong><small>Гуляти без чіткого маршруту й знаходити цікаві місця.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="a3"><span class="emoji">🌊</span><span><strong>Провести день біля води</strong><small>Море, озеро або просто красивий берег.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="a4"><span class="emoji">🎡</span><span><strong>Влаштувати день розваг</strong><small>Атракціони, сміх і трохи дитячого захвату.</small></span><span class="tick">♡</span></button>
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-head"><h2>😏 Трохи бешкету</h2></div>
+ <div class="grid">
+  <button class="wish" data-id="f1"><span class="emoji">💋</span><span><strong>Вечір поцілунків</strong><small>Без конкретного плану — просто не відпускати одне одного.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="f2"><span class="emoji">🎲</span><span><strong>Зіграти в гру для двох</strong><small>З несподіваними завданнями й веселими питаннями.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="f3"><span class="emoji">👗</span><span><strong>Влаштувати особливе побачення</strong><small>Красиво вдягнутися й здивувати одне одного.</small></span><span class="tick">♡</span></button>
+  <button class="wish" data-id="f4"><span class="emoji">🤫</span><span><strong>Зробити маленький секретний сюрприз</strong><small>Підготувати щось одне для одного потайки.</small></span><span class="tick">♡</span></button>
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-head"><h2>✨ Моє власне бажання</h2></div>
+ <textarea id="custom" placeholder="Напиши те, чого немає в меню..."></textarea>
+ <p class="note">Можна обрати кілька пунктів і додати власне бажання.</p>
+ <div class="actions"><button class="action" id="make">♡ Сформувати наше замовлення</button><button class="action secondary" id="clear">Очистити вибір</button></div>
+</section>
+
+<section class="card receipt" id="receipt">
+ <div class="receipt-inner">
+  <div class="kicker" style="text-align:center">наше маленьке замовлення</div>
+  <h2>Бажання прийнято ♡</h2>
+  <div class="date">ДЛЯ ДВОХ · З ЛЮБОВ'Ю</div>
+  <ul id="items"></ul>
+  <p class="closing">Це не список справ і не дедлайн. Це наші ідеї для щасливих моментів. Будемо здійснювати їх тоді, коли захочемо — разом. ❤️</p>
+  <div class="actions"><button class="action" id="copy">Скопіювати замовлення</button></div>
+ </div>
+</section>
+<div class="footer">Дійсне завжди · оплачується обіймами ♡</div>
+</main>
+<script>
+const selected=new Set();
+document.querySelectorAll('.wish').forEach(btn=>btn.addEventListener('click',()=>{
+ const id=btn.dataset.id;
+ if(selected.has(id)){selected.delete(id);btn.classList.remove('selected')}
+ else{selected.add(id);btn.classList.add('selected')}
+}));
+function collect(){
+ const names=[...document.querySelectorAll('.wish.selected strong')].map(x=>x.textContent);
+ const custom=document.getElementById('custom').value.trim();
+ if(custom)names.push(custom);
+ return names;
+}
+document.getElementById('make').addEventListener('click',()=>{
+ const names=collect();
+ if(!names.length){alert('Спочатку оберіть хоча б одне бажання ❤️');return}
+ document.getElementById('items').innerHTML=names.map((n,i)=>`<li><span>${i+1}. ${escapeHtml(n)}</span><span>♡</span></li>`).join('');
+ document.getElementById('receipt').classList.add('show');
+ document.getElementById('receipt').scrollIntoView({behavior:'smooth',block:'start'});
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('clear').addEventListener('click',()=>{
+ selected.clear();document.querySelectorAll('.wish').forEach(b=>b.classList.remove('selected'));
+ document.getElementById('custom').value='';document.getElementById('receipt').classList.remove('show');
+});
+document.getElementById('copy').addEventListener('click',()=>{
+ const text='Наше меню бажань ♡\n'+collect().map((n,i)=>`${i+1}. ${n}`).join('\n')+'\nБудемо здійснювати їх разом! ❤️';
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('Замовлення скопійовано ❤️')).catch(()=>fallbackCopy(text))}
+ else fallbackCopy(text);
+});
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('Замовлення скопійовано ❤️')}
+</script></body></html>
