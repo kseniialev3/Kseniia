@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор ніжності ♡</title>
+<style>
+:root{--rose:#c87591;--deep:#63364d;--pink:#f5dce5;--cream:#fffaf7;--gold:#d9b77e;--ink:#503747;--muted:#987d89}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at 10% 5%,#f2dce4,transparent 34%),radial-gradient(circle at 95% 95%,#ead5df,transparent 32%),linear-gradient(145deg,#fffaf7,#f8eef2);font-family:Georgia,serif;color:var(--ink)}
+main{width:min(780px,100%);margin:auto}
+header{text-align:center;padding:20px 8px 24px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a5798b}
+h1{font-size:clamp(38px,7vw,60px);font-weight:normal;margin:12px 0 8px}
+.lead{max-width:610px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
+.card{background:#fffdfbf2;border:1px solid #ead5de;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #71465b18;margin-bottom:17px}
+label{display:block;font-size:16px;margin-bottom:10px;text-align:center}
+input{display:block;width:min(260px,100%);margin:0 auto;border:1px solid #e5cbd5;border-radius:14px;padding:15px;text-align:center;font:26px Georgia,serif;color:var(--deep);background:#fff8fa;outline:none}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #f5dce5}
+.hint{text-align:center;color:var(--muted);font:12px Arial,sans-serif;margin:9px 0 0}
+.primary{display:block;margin:20px auto 0;border:0;border-radius:14px;padding:14px 24px;background:linear-gradient(135deg,#d995ac,#b96886);color:white;font:bold 14px Arial,sans-serif;box-shadow:0 7px 17px #b9688633;cursor:pointer}
+.results{display:none}.results.show{display:block;animation:appear .35s}
+.summary{text-align:center;font-size:16px;color:#806273;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.stat{background:linear-gradient(145deg,#fff4f7,#f7e5eb);border:1px solid #efd8e1;border-radius:18px;padding:18px 10px;text-align:center}
+.emoji{font-size:29px}.value{font-size:clamp(30px,7vw,42px);color:#a95e7c;margin:5px 0}.caption{font:12px Arial,sans-serif;color:#806273}
+.message{background:#fff8f2;border:1px solid #ead9c8;border-radius:17px;padding:18px;text-align:center;font-size:17px;line-height:1.7;color:#765363}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.secondary{border:1px solid #e5cbd5;background:#fff7f9;color:#795368;border-radius:12px;padding:11px 16px;font:13px Arial,sans-serif;cursor:pointer}
+.note{text-align:center;color:var(--muted);font:12px/1.6 Arial,sans-serif;margin-top:17px}
+footer{text-align:center;color:#a78e99;font:12px Arial,sans-serif;margin:20px 0 5px}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:480px){body{padding:10px}.grid{gap:8px}.stat{padding:14px 6px}}
+</style></head>
+<body><main>
+<header><div class="kicker">облік усього, що я тобі винна… і що ти мені ♡</div>
+<h1>Калькулятор ніжності</h1>
+<p class="lead">Відстань рахує дні окремо, а ми перетворимо їх на обійми, поцілунки й час, який хочеться надолужити. Введи, скільки днів ми не бачилися.</p></header>
+<section class="card">
+<label for="days">Скільки днів минуло з нашої останньої зустрічі? 💌</label>
+<input id="days" type="number" min="0" max="9999" value="14" inputmode="numeric">
+<p class="hint">Можеш змінити число — калькулятор усе перерахує.</p>
+<button class="primary" id="calc">Порахувати борг ніжності ♡</button>
+</section>
+<section class="card results" id="results">
+<p class="summary" id="intro"></p>
+<div class="grid">
+ <div class="stat"><div class="emoji">🫂</div><div class="value" id="hugs">0</div><div class="caption">обіймів заборговано</div></div>
+ <div class="stat"><div class="emoji">💋</div><div class="value" id="kisses">0</div><div class="caption">поцілунків заборговано</div></div>
+ <div class="stat"><div class="emoji">🤍</div><div class="value" id="cuddles">0</div><div class="caption">годин обіймашок</div></div>
+ <div class="stat"><div class="emoji">🥰</div><div class="value" id="iLoveYou">0</div><div class="caption">разів сказати «кохаю»</div></div>
+</div>
+<div class="message" id="message"></div>
+<div class="actions">
+ <button class="primary" id="recalc">Перерахувати</button>
+ <button class="secondary" id="copy">Скопіювати наш рахунок</button>
+</div>
+<p class="note">Норми калькулятора: 8 обіймів, 15 поцілунків, 20 хвилин обіймашок і 5 «кохаю» за кожен день нарізно. Це, звісно, мінімум — при зустрічі можна й перевиконати. ❤️</p>
+</section>
+<footer>Термін погашення боргу: при наступній зустрічі. Без права на розстрочку. ♡</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function calculate(){
+ const raw=$('days').value;
+ if(raw===''||!Number.isFinite(Number(raw))||Number(raw)<0){alert('Введи кількість днів від 0 і більше 💗');return}
+ const d=Math.floor(Number(raw));
+ const hugs=d*8,kisses=d*15,minutes=d*20,love=d*5;
+ $('hugs').textContent=hugs.toLocaleString('uk-UA');
+ $('kisses').textContent=kisses.toLocaleString('uk-UA');
+ $('cuddles').textContent=(minutes/60).toLocaleString('uk-UA',{maximumFractionDigits:1});
+ $('iLoveYou').textContent=love.toLocaleString('uk-UA');
+ $('intro').textContent=d===0?'Ви щойно бачилися? Тоді це просто профілактичний підрахунок майбутньої ніжності.':`Минуло ${d.toLocaleString('uk-UA')} ${d===1?'день':(d%10>=2&&d%10<=4&&!(d%100>=12&&d%100<=14))?'дні':'днів'} без твоїх обіймів. Ось що накопичилося:`;
+ let msg;
+ if(d===0)msg='Борг поки нульовий. Але обійми й поцілунки можна видавати авансом — я не заперечую. 😌';
+ else if(d<7)msg='Це ще можна витримати… але я б уже починала вимагати перші обійми. І відсотки за прострочення! 💗';
+ else if(d<30)msg='Так, тут уже назбирався пристойний борг. При зустрічі приймаю оплату виключно обіймами, поцілунками й часом разом.';
+ else msg='ЦЕ ВЖЕ НЕ БОРГ, А ЦІЛА КРЕДИТНА ІСТОРІЯ! При зустрічі готуйся до тривалого погашення. Відсотки ростуть щодня. 😘';
+ $('message').textContent=msg;
+ $('results').classList.add('show');
+ window.account=`НАШ БОРГ НІЖНОСТІ ♡\nДнів окремо: ${d}\nОбіймів: ${hugs}\nПоцілунків: ${kisses}\nГодин обіймашок: ${(minutes/60).toLocaleString('uk-UA',{maximumFractionDigits:1})}\nСказати «кохаю»: ${love} разів\n${msg}`;
+}
+$('calc').addEventListener('click',calculate);
+$('recalc').addEventListener('click',()=>{ $('results').classList.remove('show');$('days').focus(); });
+$('copy').addEventListener('click',()=>{
+ const t=window.account||'Наш борг ніжності ❤️';
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('Наш рахунок скопійовано ❤️')).catch(()=>fallback(t));else fallback(t);
+});
+function fallback(t){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();alert('Наш рахунок скопійовано ❤️')}
+</script></body></html>
