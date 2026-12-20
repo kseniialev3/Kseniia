@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знайди приховане послання ♡</title>
+<style>
+:root{--bg:#160f1b;--panel:#281b2b;--rose:#f0a9c4;--gold:#f4d6a0;--cream:#fff3f6;--muted:#d0b8c7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 14px 40px;background:radial-gradient(ellipse at top,#58334b 0,#241827 48%,#120e18 100%);color:var(--cream);font-family:Georgia,serif}
+main{width:min(900px,100%);margin:auto}
+header{text-align:center;padding:12px 8px 22px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:normal;font-size:clamp(34px,6vw,52px);margin:12px 0}
+.lead{max-width:650px;margin:auto;color:#dfcbd6;line-height:1.65;font-size:15px}
+.panel{background:linear-gradient(145deg,#34253a,#211725);border:1px solid #c58ba94d;border-radius:26px;padding:clamp(14px,3vw,24px);box-shadow:0 24px 65px #0007}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:11px Arial,sans-serif;letter-spacing:1px;color:#d8b9ca}
+.counter{color:var(--gold)}
+.art{position:relative;width:100%;margin:18px auto 14px;border-radius:20px;overflow:hidden;border:1px solid #a8799455;background:#171323}
+svg{display:block;width:100%;height:auto}
+.hotspot{cursor:pointer;outline:none}
+.hotspot circle{fill:#f8d9e9;opacity:.01;stroke:#fff;stroke-width:1;transition:.2s}
+.hotspot:hover circle,.hotspot:focus circle{opacity:.2;stroke:#ffe5ef;stroke-width:3}
+.hotspot.found circle{opacity:.65;fill:#ffd8e8;stroke:#fff;stroke-width:2}
+.hotspot text{font: bold 18px Arial,sans-serif;fill:#512a42;opacity:0;pointer-events:none}
+.hotspot.found text{opacity:1}
+.note{min-height:28px;text-align:center;color:#e5c7d7;font:13px/1.5 Arial,sans-serif}
+.progress{height:6px;background:#493347;border-radius:8px;overflow:hidden;margin:10px 0 15px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#bd7297,#f6c8d9);transition:width .3s}
+.letters{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0 8px}
+.slot{width:34px;height:40px;border:1px solid #8b627e;border-radius:9px;background:#1b1422;display:grid;place-items:center;color:var(--gold);font:bold 17px Arial,sans-serif}
+.slot.space{width:12px;border:0;background:transparent}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{border:1px solid #f0b8cf;border-radius:13px;padding:12px 18px;background:linear-gradient(135deg,#efb4ca,#c7789d);color:#351e2d;font:bold 12px Arial,sans-serif;cursor:pointer}
+button.secondary{background:transparent;color:#f5dce8;border-color:#926c86}
+button:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none;text-align:center;margin-top:18px;padding:20px;border-radius:18px;background:#191321;border:1px solid #b17d9b}
+.result.show{display:block;animation:up .4s}
+.result h2{font-size:clamp(26px,5vw,38px);font-weight:normal;color:#ffd5e5;margin:8px 0}
+.result p{line-height:1.7;color:#e5cbd8}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hint{font:12px/1.6 Arial,sans-serif;color:#bca5b8;text-align:center;margin:12px 0 0}
+@media(max-width:520px){body{padding:10px 9px 28px}.panel{padding:11px;border-radius:19px}.art{margin:12px auto}.slot{width:27px;height:34px;font-size:14px}.letters{gap:4px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">маленька загадка для тебе · тільки наша</div>
+<h1>Знайди приховане послання ♡</h1>
+<p class="lead">На цій картинці заховалося дещо важливе. Уважно роздивись її та знаходь маленькі світлі знаки. Натискай на них — кожен відкриє одну літеру. Коли збереш усі, прочитаєш моє послання.</p>
+</header>
+<section class="panel">
+<div class="topline"><span>SECRET MESSAGE · 01</span><span class="counter" id="counter">ЗНАЙДЕНО: 0 / 13</span></div>
+<div class="art">
+<svg viewBox="0 0 840 560" role="img" aria-label="Романтична ілюстрація нічного міста з вікном, місяцем, зорями та двома чашками">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#29203d"/><stop offset="1" stop-color="#56324e"/></linearGradient>
+ <linearGradient id="window" x2="1" y2="1"><stop stop-color="#f5c8a6"/><stop offset="1" stop-color="#9d6683"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#5b3d50"/><stop offset="1" stop-color="#241a2a"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="840" height="560" fill="url(#sky)"/>
+<!-- stars and moon -->
+<circle cx="690" cy="90" r="38" fill="#f8dcb2" opacity=".95" filter="url(#glow)"/>
+<circle cx="706" cy="78" r="36" fill="#30213c"/>
+<g fill="#ffe6c5" opacity=".9">
+<circle cx="90" cy="75" r="2"/><circle cx="190" cy="120" r="2.5"/><circle cx="315" cy="62" r="2"/><circle cx="470" cy="104" r="2"/><circle cx="580" cy="48" r="2"/><circle cx="780" cy="180" r="2"/>
+<path d="M118 165l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M535 165l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+</g>
+<!-- distant city -->
+<path d="M0 300V240h55v-38h48v78h43v-55h58v75h48v-95h65v95h45v-48h54v48h50v-80h62v80h40v-58h58v58h48v-105h68v105h45v-66h55v66h50v260H0z" fill="#33243d"/>
+<g fill="#f4c69d" opacity=".7">
+<path d="M22 258h8v13h-8zm25-5h8v13h-8zm57 8h8v13h-8zm75 0h8v13h-8zm20-18h8v13h-8zm106-25h8v13h-8zm25 23h8v13h-8zm107 9h8v13h-8zm76-20h8v13h-8zm66 19h8v13h-8zm66-22h8v13h-8zm56 24h8v13h-8zm70-31h8v13h-8z"/>
+</g>
+<!-- window frame -->
+<rect x="42" y="36" width="756" height="450" rx="12" fill="none" stroke="#c89aaa" stroke-width="15"/>
+<path d="M420 38v446M44 260h752" stroke="#c89aaa" stroke-width="12"/>
+<!-- sill and room -->
+<path d="M0 470h840v90H0z" fill="url(#floor)"/>
+<path d="M0 474h840" stroke="#d6a5b7" stroke-width="8"/>
+<!-- plants left -->
+<path d="M82 468q-22-100 0-168m0 80q-42-35-49-70m49 112q39-43 48-85m-48 46q-30-5-51-35" fill="none" stroke="#8fa18a" stroke-width="7" stroke-linecap="round"/>
+<g fill="#718c79"><ellipse cx="33" cy="304" rx="15" ry="31" transform="rotate(-35 33 304)"/><ellipse cx="117" cy="323" rx="14" ry="32" transform="rotate(34 117 323)"/><ellipse cx="49" cy="378" rx="13" ry="29" transform="rotate(-55 49 378)"/><ellipse cx="113" cy="405" rx="14" ry="30" transform="rotate(45 113 405)"/></g>
+<path d="M55 469h65l-8 40H63z" fill="#a76f86"/>
+<!-- table -->
+<ellipse cx="435" cy="492" rx="180" ry="20" fill="#17111c" opacity=".5"/>
+<path d="M275 410h330l-25 25H300z" fill="#9b687f"/><path d="M300 435l-20 125m280-125 20 125" stroke="#765065" stroke-width="12"/>
+<!-- two cups -->
+<g>
+<path d="M355 355h75l-8 75q-30 22-59 0z" fill="#f3d8d5"/><path d="M430 370q45-4 28 35q-8 18-33 12" fill="none" stroke="#f3d8d5" stroke-width="10"/>
+<ellipse cx="392" cy="355" rx="38" ry="9" fill="#7a4e67"/><path d="M367 352q25-12 50 0" fill="none" stroke="#d49aab" stroke-width="3"/>
+<path d="M465 365h70l-8 68q-27 20-54 0z" fill="#f0b8c9"/><path d="M535 378q39-4 24 33q-7 17-29 11" fill="none" stroke="#f0b8c9" stroke-width="9"/>
+<ellipse cx="500" cy="365" rx="36" ry="8" fill="#78455f"/>
+</g>
+<!-- small book -->
+<path d="M570 390q32-14 62 0v64q-31-13-62 0z" fill="#d7b68d"/><path d="M570 390v64q-28-14-55 0v-64q27-14 55 0z" fill="#f0d7bd"/><path d="M570 391v62" stroke="#8b5b72" stroke-width="3"/>
+<!-- warm hanging lights -->
+<path d="M160 38q-30 70 0 130m0-130q30 70 0 130" fill="none" stroke="#e5b4c8" stroke-width="2" opacity=".6"/>
+<g fill="#ffdba8" filter="url(#glow)"><circle cx="160" cy="160" r="5"/><circle cx="143" cy="128" r="4"/><circle cx="178" cy="96" r="4"/></g>
+<!-- tiny heart on glass -->
+<path d="M750 350c-13-18-36 1 0 27c36-26 13-45 0-27z" fill="#f3a9c3" opacity=".85"/>
+<!-- clickable hidden letter markers positioned around scene; initially tiny glow dots -->
+<g id="markers">
+<g class="hotspot" data-i="0" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="118" cy="165" r="19"/><text x="118" y="171" text-anchor="middle">Т</text></g>
+<g class="hotspot" data-i="1" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="190" cy="120" r="19"/><text x="190" y="126" text-anchor="middle">И</text></g>
+<g class="hotspot" data-i="2" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="315" cy="62" r="19"/><text x="315" y="68" text-anchor="middle">М</text></g>
+<g class="hotspot" data-i="3" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="470" cy="104" r="19"/><text x="470" y="110" text-anchor="middle">О</text></g>
+<g class="hotspot" data-i="4" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="580" cy="48" r="19"/><text x="580" y="54" text-anchor="middle">Є</text></g>
+<g class="hotspot" data-i="5" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="780" cy="180" r="19"/><text x="780" y="186" text-anchor="middle">Н</text></g>
+<g class="hotspot" data-i="6" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="49" cy="378" r="19"/><text x="49" y="384" text-anchor="middle">А</text></g>
+<g class="hotspot" data-i="7" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="535" cy="165" r="19"/><text x="535" y="171" text-anchor="middle">З</text></g>
+<g class="hotspot" data-i="8" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="392" cy="355" r="19"/><text x="392" y="361" text-anchor="middle">А</text></g>
+<g class="hotspot" data-i="9" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="500" cy="365" r="19"/><text x="500" y="371" text-anchor="middle">В</text></g>
+<g class="hotspot" data-i="10" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="600" cy="422" r="19"/><text x="600" y="428" text-anchor="middle">Ж</text></g>
+<g class="hotspot" data-i="11" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="160" cy="160" r="19"/><text x="160" y="166" text-anchor="middle">Д</text></g>
+<g class="hotspot" data-i="12" tabindex="0" role="button" aria-label="Знайти приховану літеру"><circle cx="750" cy="350" r="19"/><text x="750" y="356" text-anchor="middle">И</text></g>
+</g>
+</svg>
+</div>
+<div class="note" id="note">Підказка: шукай маленькі світлі позначки на картинці. Їх тринадцять.</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="topline"><span>ЗІБРАНІ ЛІТЕРИ</span><span id="status">0 із 13</span></div>
+<div class="letters" id="letters"></div>
+<div class="actions"><button class="secondary" id="hint">Мені потрібна підказка</button><button id="reset">Почати спочатку</button></div>
+<div class="result" id="result"><div class="kicker">послання знайдено</div><h2>ТИ МОЄ НАЗАВЖДИ</h2><p>І навіть коли між нами кілометри, я все одно обираю тебе. ♡</p></div>
+<p class="hint">Натискай на світлі точки в ілюстрації. Кожну літеру можна знайти лише один раз.</p>
+</section>
+</main>
+<script>
+const letters=['Т','И','М','О','Є','Н','А','З','А','В','Ж','Д','И'];
+const target='ТИМОНЄНАЗАВЖДИ'; // letters are revealed in order of discovery; final message appears separately
+let found=new Set(),hintStep=0;
+const markers=[...document.querySelectorAll('.hotspot')];
+const note=document.getElementById('note');
+function update(){
+ document.getElementById('counter').textContent=`ЗНАЙДЕНО: ${found.size} / 13`;
+ document.getElementById('status').textContent=`${found.size} із 13`;
+ document.getElementById('bar').style.width=(found.size/13*100)+'%';
+ const box=document.getElementById('letters');box.innerHTML='';
+ letters.forEach((l,i)=>{const d=document.createElement('div');d.className='slot';d.textContent=found.has(i)?l:'·';box.appendChild(d);});
+ if(found.size===13){document.getElementById('result').classList.add('show');note.textContent='Усі приховані знаки знайдено! Прочитай послання нижче. ♡';}
+}
+function pick(el){
+ const i=Number(el.dataset.i);if(found.has(i))return;
+ found.add(i);el.classList.add('found');note.textContent=`Ти знайшов літеру «${letters[i]}». Продовжуй шукати!`;
+ update();
+}
+markers.forEach(el=>{el.addEventListener('click',()=>pick(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el);}});});
+document.getElementById('hint').addEventListener('click',()=>{
+ const remaining=markers.filter(m=>!found.has(Number(m.dataset.i)));
+ if(!remaining.length)return;
+ const m=remaining[hintStep%remaining.length];hintStep++;
+ const c=m.querySelector('circle');c.style.opacity='.45';c.style.stroke='#fff0a8';c.style.strokeWidth='4';
+ note.textContent='Підказка: придивись до ділянки, де на мить засвітилася рамка.';
+ setTimeout(()=>{if(!m.classList.contains('found')){c.style.opacity='.01';c.style.stroke='white';c.style.strokeWidth='1';}},1200);
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ found.clear();hintStep=0;markers.forEach(m=>{m.classList.remove('found');const c=m.querySelector('circle');c.style.opacity='.01';c.style.stroke='white';c.style.strokeWidth='1';});
+ document.getElementById('result').classList.remove('show');note.textContent='Підказка: шукай маленькі світлі позначки на картинці. Їх тринадцять.';update();
+});
+update();
+</script>
+</body></html>
