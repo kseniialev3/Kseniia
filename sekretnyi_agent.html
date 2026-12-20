@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Секретний агент — особлива місія</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:radial-gradient(circle at top,#294638,#09130f 65%);color:#edf4ed;font-family:Georgia,serif;min-height:100vh}.wrap{max-width:780px;margin:auto}.top{display:flex;justify-content:space-between;gap:10px;color:#b7ddc5;font:11px Arial;letter-spacing:2px}.stamp{border:1px solid #b76d64;color:#e4a59b;padding:8px;transform:rotate(-4deg)}header{text-align:center;padding:42px 8px 28px}.sub{font:11px Arial;letter-spacing:3px;color:#b7c8bb}h1{font-size:clamp(42px,9vw,68px);font-weight:normal;margin:12px 0;color:#f4eddb}h1 span{color:#e5c77b}.card{background:linear-gradient(145deg,#1a3025,#0d1b14);border:1px solid #456653;border-radius:18px;padding:clamp(20px,5vw,34px);margin:16px 0;box-shadow:0 18px 50px #0007}.k{font:11px Arial;letter-spacing:2px;color:#e5c77b;margin-bottom:12px}h2{font-weight:normal;font-size:27px;margin:0 0 14px}p{line-height:1.7;color:#d4e0d6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.file{background:#091710;border:1px solid #3d5d49;border-radius:10px;padding:14px}.file small{display:block;color:#e5c77b;font:10px Arial;letter-spacing:2px;margin-bottom:7px}.file b{font-weight:normal}.note{padding:14px;background:#e5c77b12;border-left:3px solid #e5c77b;line-height:1.6;color:#e6dfc9;margin:18px 0}button{border:0;border-radius:30px;padding:14px 22px;background:#b7e3c8;color:#102018;font:bold 13px Arial;cursor:pointer}button.alt{background:transparent;border:1px solid #779782;color:#c7e3d0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}input{width:100%;padding:16px;background:#07120c;border:1px solid #668674;border-radius:10px;color:white;text-align:center;font:18px Arial;letter-spacing:3px}input:focus{outline:2px solid #e5c77b}.progress{height:5px;background:#2b4435;margin:15px 0}.bar{height:100%;width:0;background:#e5c77b;transition:.3s}.question{font-size:20px;line-height:1.65;margin:22px 0;white-space:pre-line}.feedback{min-height:24px;color:#e5c77b;font:13px Arial;margin-top:12px}.hidden{display:none}.final{text-align:center}.final .note{border:1px solid #8c7946;border-left:3px solid #e5c77b}footer{text-align:center;color:#7d9283;font:10px Arial;letter-spacing:2px;padding:28px 0}@media(max-width:500px){.grid{grid-template-columns:1fr}.top{font-size:9px;letter-spacing:1px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><span>АГЕНТУРНА СЛУЖБА · ОСОБЛИВИЙ ВІДДІЛ</span><span class="stamp">ЦІЛКОМ ТАЄМНО</span></div>
+<header><div class="sub">ОПЕРАЦІЯ № 020 · ДОСТУП ОБМЕЖЕНО</div><h1>Секретний <span>агент</span></h1><div class="sub">ОДНЕ ЗАВДАННЯ. П’ЯТЬ ЕТАПІВ. ОДИН СЕКРЕТ.</div></header>
+<section class="card" id="intro"><div class="k">01 / ОСОБИСТЕ ДОСЬЄ</div><h2>Агенте, час прокидатися.</h2>
+<p>Твою кандидатуру відібрано для надзвичайно важливої місії. На тебе чекають п’ять перевірок: логіка, уважність, математичне мислення та вміння знаходити нестандартні рішення.</p>
+<div class="grid"><div class="file"><small>ПОЗИВНИЙ</small><b>«Єдиний»</b></div><div class="file"><small>РІВЕНЬ ДОСТУПУ</small><b>Особливий</b></div><div class="file"><small>ТИП ОПЕРАЦІЇ</small><b>Таємна доставка</b></div><div class="file"><small>ГОЛОВНА ЗБРОЯ</small><b>Твоя кмітливість</b></div></div>
+<div class="note">Увага: підказок не буде. Уважно читай умови, вводь відповідь і переходь до наступного етапу. Усі п’ять завдань потрібно виконати, щоб відкрити фінальне послання.</div>
+<button onclick="begin()">ПРИЙНЯТИ МІСІЮ →</button></section>
+<section class="card hidden" id="game"><div class="k">02 / СЕКРЕТНЕ ЗАВДАННЯ</div><h2 id="title">Знайди код доступу</h2>
+<div class="progress"><div class="bar" id="bar"></div></div><div id="step" class="sub">ЕТАП 1 З 5</div>
+<div id="q" class="question"></div><input id="ans" placeholder="ВВЕДИ ВІДПОВІДЬ" autocomplete="off" aria-label="Відповідь">
+<div id="feedback" class="feedback"></div><div class="actions"><button onclick="check()">ПЕРЕВІРИТИ ВІДПОВІДЬ</button></div></section>
+<section class="card final hidden" id="done"><div class="k">03 / ДОСТУП ПІДТВЕРДЖЕНО</div><div style="font-size:44px;color:#e5c77b">✦</div><h2>Місію виконано, агенте!</h2><p>Ти пройшов усі п’ять перевірок і довів, що саме тобі можна довірити найважливіше.</p>
+<div class="note">Твій головний секретний приз —<br><strong style="color:#e5c77b;font-size:21px;font-weight:normal">ще більше пригод разом зі мною.</strong></div>
+<p>Дякую, що ти є в моїй команді. Ця місія — безстрокова. ❤️</p><button onclick="location.reload()">ПРОЙТИ ЩЕ РАЗ</button></section>
+<footer>CLASSIFIED · ЛИШЕ ДЛЯ ОЧЕЙ АГЕНТА · 020</footer></main>
+<script>
+const tasks=[
+{q:"АНАЛІТИЧНИЙ ТЕСТ\n\nПродовж послідовність:\n3, 8, 15, 24, 35, ___",a:["48"]},
+{q:"ЧИСЛОВИЙ ШИФР\n\nЯ — трицифрове число.\n• Цифра сотень удвічі більша за цифру одиниць.\n• Цифра десятків на 3 менша за цифру сотень.\n• Сума всіх трьох цифр дорівнює 12.\n\nЯке це число?",a:["633"]},
+{q:"ПЕРЕВІРКА ЛОГІКИ\n\nУ коридорі є три вимикачі. Лише один із них вмикає лампу в зачиненій кімнаті. Ти можеш перемикати вимикачі як завгодно, але зайти в кімнату дозволено лише один раз. Як гарантовано визначити потрібний вимикач?\n\nВведи коротку відповідь: що саме потрібно перевірити в кімнаті, окрім того, чи світиться лампа?",a:["температуру лампи","тепло лампи","чи тепла лампа","нагрів лампи"]},
+{q:"ОПЕРАЦІЯ «ТОЧНИЙ ЧАС»\n\nАгент вирушив на завдання о 21:35. Дорога зайняла 48 хвилин, перевірка документів — ще 17 хвилин. О котрій годині він завершив обидва етапи?\n\nВведи час у форматі ГГ:ХХ.",a:["22:40","22.40","2240"]},
+{q:"ОСТАННІЙ РІВЕНЬ\n\nУ секретному архіві є 5 агентів. Кожен потиснув руку кожному іншому агенту рівно один раз. Скільки всього рукостискань відбулося?",a:["10","десять"]}
+];
+let n=0;
+function begin(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');draw()}
+function draw(){document.getElementById('step').textContent=`ЕТАП ${n+1} З 5`;document.getElementById('bar').style.width=(n/5*100)+'%';document.getElementById('q').textContent=tasks[n].q;document.getElementById('ans').value='';document.getElementById('feedback').textContent='';document.getElementById('ans').focus()}
+function norm(s){return s.trim().toLowerCase().replace(/[.,!?\s:;]/g,'')}
+function check(){let v=norm(document.getElementById('ans').value);if(!v){document.getElementById('feedback').textContent='Введи відповідь, агенте.';return}
+let ok=tasks[n].a.some(x=>norm(x)===v);
+if(ok){n++;if(n===tasks.length){document.getElementById('game').classList.add('hidden');document.getElementById('done').classList.remove('hidden')}else draw()}
+else document.getElementById('feedback').textContent='Відповідь не збігається. Перевір розрахунки й спробуй ще раз.'}
+document.getElementById('ans').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+</script></body></html>
