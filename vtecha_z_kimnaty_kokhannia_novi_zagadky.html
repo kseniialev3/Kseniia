@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Втеча з кімнати кохання</title>
+<style>
+:root{--ink:#fff2f0;--muted:#d1b4be;--rose:#e5a0b4;--gold:#e8c994;--line:#70505d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#674253,transparent 34%),radial-gradient(circle at 90% 90%,#563247,transparent 32%),linear-gradient(145deg,#20161e,#30202a);font-family:Georgia,serif;color:var(--ink)}
+.wrap{width:min(760px,100%)}.card{background:linear-gradient(145deg,#3b2934f5,#2e2029f5);border:1px solid #795565;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 80px #10090d88}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;white-space:nowrap}
+h1{font-size:clamp(36px,7vw,58px);line-height:1.03;text-align:center;font-weight:normal;margin:27px 0 12px}
+h2{font-size:clamp(25px,4.5vw,34px);font-weight:normal;line-height:1.25;text-align:center;margin:10px 0 18px}
+.sub{text-align:center;color:var(--muted);font-size:17px;line-height:1.7;max-width:570px;margin:0 auto 24px}
+.symbol{text-align:center;font-size:34px;color:var(--rose);letter-spacing:10px;margin:15px}
+.intro{text-align:center;line-height:1.75;color:#ead5dc;font-size:17px}
+.btn{border:0;border-radius:14px;padding:15px 22px;background:linear-gradient(135deg,#e8a8ba,#bd718c);color:#321e29;font-weight:bold;font-size:15px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hidden{display:none!important}.center{display:flex;justify-content:center;margin-top:22px}
+.room{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:18px;background:#291d25}
+.room-title{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase;text-align:center}
+.story{font-size:17px;line-height:1.75;color:#f0dfe4;margin:16px 0}
+.riddle{font-size:22px;line-height:1.5;text-align:center;margin:22px 0;color:#fff0ed;white-space:pre-line}
+.inputrow{display:flex;gap:10px;max-width:460px;margin:0 auto}
+input{min-width:0;flex:1;border:1px solid #795565;background:#211820;color:#fff4f1;border-radius:12px;padding:14px;font-size:17px;text-align:center;outline:none}
+input:focus{border-color:var(--rose)}
+.hint{margin:16px auto 0;text-align:center;color:var(--muted);font:13px Arial,sans-serif;cursor:pointer}
+.feedback{display:none;margin:18px auto 0;padding:15px;border-radius:14px;max-width:550px;line-height:1.65;text-align:center;background:#49303d;border:1px solid #795565}
+.feedback.show{display:block}.feedback.good{border-color:#83a98c;color:#ddf2df}
+.progress{height:6px;background:#513744;border-radius:10px;overflow:hidden;margin:20px 0 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#e49aaf,#e8c58d);transition:.3s}
+.final{text-align:center}.final p{font-size:18px;line-height:1.8;color:#ead5dc}
+.footer{font:12px Arial,sans-serif;color:#a98e99;text-align:center;margin-top:20px}
+@media(max-width:480px){.inputrow{flex-direction:column}.inputrow .btn{width:100%}.top{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card" id="intro">
+ <div class="top"><span>Особлива місія для двох</span><span class="pill">♡ секретний квест ♡</span></div>
+ <div class="symbol">⌕　♡　⌕</div>
+ <h1>Втеча з кімнати<br>кохання</h1>
+ <p class="sub">Цього разу — жодної вікторини. Тільки загадки, шифри й кмітливість.</p>
+ <div class="intro">
+  <p>Ти опинився в кімнаті, де кожен замок захищає наступну підказку. Щоб дістатися до виходу, доведеться розшифрувати послання, знайти закономірність і розгадати кілька загадок.</p>
+  <p>Уважно читай умови: іноді відповідь ховається просто перед очима. Підказки можна відкривати, але спробуй упоратися сам.</p>
+  <p><em>Готовий? Твоя втеча починається зараз. ❤️</em></p>
+ </div>
+ <div class="center"><button class="btn" onclick="start()">Розпочати квест ♡</button></div>
+ <div class="footer">5 замків · 5 різних головоломок · один вихід</div>
+</section>
+
+<section class="card hidden" id="game">
+ <div class="top"><span>Втеча з кімнати кохання</span><span class="pill" id="stage">Замок 1 / 5</span></div>
+ <div class="progress"><div class="fill" id="fill"></div></div>
+ <div class="room">
+  <div class="room-title" id="roomName"></div>
+  <h2 id="title"></h2>
+  <div class="story" id="story"></div>
+  <div class="riddle" id="riddle"></div>
+  <div class="inputrow"><input id="answer" autocomplete="off" placeholder="Введи відповідь…"><button class="btn" onclick="check()">Перевірити</button></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="center"><button class="btn hidden" id="next" onclick="advance()">Наступний замок →</button></div>
+ </div>
+ <div class="footer">Уважно прочитай умову кожної загадки.</div>
+</section>
+
+<section class="card hidden final" id="final">
+ <div class="symbol">♡　✧　♡</div>
+ <div class="room-title">Місію виконано</div>
+ <h1>Двері відчинено!</h1>
+ <p>Ти впорався з усіма загадками. Але найприємніша частина цієї історії — не сам вихід, а те, що за ним на тебе чекає.</p>
+ <p>Я хочу ще багато разів бути з тобою по один бік будь-яких дверей: у пригодах, у затишні дні й у всіх наших наступних історіях.</p>
+ <p><strong style="color:#f1b6c7">Моє улюблене місце — там, де є ти. ❤️</strong></p>
+ <button class="btn" onclick="restart()">Пройти ще раз</button>
+ <div class="footer">Квест завершено. Обійми — за пред'явленням цього результату ♡</div>
+</section>
+</main>
+<script>
+const levels=[
+ {name:"Замок 1 · Послання",title:"Зашифровані слова",story:"На дверях прикріплена записка. Автор переставив літери в слові, щоб заховати пароль. Усі літери на місці — потрібно лише поставити їх у правильному порядку.",riddle:"Розшифруй слово:\n І Й М О Б И",answers:["обійми","обійм"],success:"Перший замок відкрито! Обійми — найкращий пароль, особливо після довгої розлуки. ❤️"},
+ {name:"Замок 2 · Таємне послання",title:"Акровірш",story:"На дзеркалі проступили п'ять рядків. Поруч написано: «Не читай усе підряд. Іноді початки говорять більше, ніж цілі речення».",riddle:"Прочитай записку:\n\nРанок починається з думки.\nА вечір завершується повідомленням.\nЗ тобою навіть тиша затишна.\nОдна усмішка може змінити день.\nМені завжди є що тобі розповісти.",answers:["разом"],success:"Так! Вийшло слово «РАЗОМ». Саме воно й було ключем до другого замка."},
+ {name:"Замок 3 · Математика почуттів",title:"Числовий код",story:"На маленькому сейфі написано: «Код складається з трьох цифр. Кожна цифра — це відповідь на одне просте запитання».",riddle:"Знайди три цифри коду:\n\n1. Скільки літер у слові «ЛЮБОВ»?\n2. Скільки літер у слові «СЕРЦЕ»?\n3. Скільки голосних у слові «КОХАННЯ»?\n\nЗапиши відповіді поспіль, без пробілів.",answers:["553"],success:"Сейф клацнув! Код 553 правильний. Ти розгадав числову загадку — ще один крок до виходу. ❤️"},
+ {name:"Замок 4 · Логіка",title:"Зайве слово",story:"На столі лежать чотири картки. Лише одна з них не належить до решти. Знайди її — і замок відчиниться.",riddle:"Що тут зайве?\n\nКВИТОК · ВАЛІЗА · ПАСПОРТ · ПОДУШКА\n\nВведи зайве слово.",answers:["подушка"],success:"Правильно! Подушка — зайва серед речей для подорожі. Хоча свою домашню затишність ми теж іноді беремо із собою."},
+ {name:"Замок 5 · Остання загадка",title:"Те, що не має відстані",story:"Останні двері без ручки. На них лише напис: «Це можна відчути, навіть коли люди далеко одне від одного. Воно не вимірюється кілометрами, не лежить у валізі й не потребує квитка».",riddle:"Що це?\n\nВведи одне слово.",answers:["кохання","любов"],success:"Останній замок відкрито! Ти знайшов правильне слово — і двері нарешті відчинилися. ❤️"}
+];
+let current=0,opened=false;
+function normalize(s){return s.trim().toLowerCase().replace(/[’']/g,"").replace(/\s+/g," ")}
+function start(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){opened=false;const l=levels[current];document.getElementById('stage').textContent=`Замок ${current+1} / 5`;document.getElementById('fill').style.width=`${current/5*100}%`;document.getElementById('roomName').textContent=l.name;document.getElementById('title').textContent=l.title;document.getElementById('story').textContent=l.story;document.getElementById('riddle').textContent=l.riddle;document.getElementById('answer').value="";document.getElementById('feedback').className="feedback";document.getElementById('feedback').textContent="";document.getElementById('next').classList.add('hidden');}
+function check(){if(opened)return;const v=normalize(document.getElementById('answer').value);const l=levels[current];if(l.answers.some(a=>normalize(a)===v)){opened=true;const f=document.getElementById('feedback');f.textContent=l.success;f.className="feedback show good";document.getElementById('next').classList.remove('hidden');document.getElementById('next').textContent=current===4?"Відчинити двері ♡":"Наступний замок →";document.getElementById('fill').style.width=`${(current+1)/5*100}%`}else{const f=document.getElementById('feedback');f.textContent="Це не той код. Спробуй ще раз і уважно перевір кожну цифру. ♡";f.className="feedback show"}}
+function advance(){current++;if(current<levels.length)render();else{document.getElementById('game').classList.add('hidden');document.getElementById('final').classList.remove('hidden')}}
+function restart(){current=0;document.getElementById('final').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==="Enter")check()});
+</script>
+</body>
+</html>
