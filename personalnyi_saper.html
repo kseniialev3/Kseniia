@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Персональний сапер ♡</title>
+<style>
+:root{--bg:#241923;--panel:#392735;--panel2:#30212d;--rose:#d995ad;--gold:#e8c994;--text:#fff4f0;--muted:#cbb1bc;--line:#765365}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 0,#704456 0,transparent 32%),radial-gradient(circle at 95% 95%,#593448 0,transparent 30%),linear-gradient(145deg,#1d151d,#30202b);font-family:Georgia,serif;color:var(--text)}
+main{width:min(900px,100%);margin:auto}
+header{text-align:center;padding:18px 8px 22px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(38px,7vw,60px);font-weight:normal;margin:12px 0 8px}
+.lead{max-width:620px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#432c3b,#30212d);border:1px solid var(--line);border-radius:25px;padding:clamp(14px,3vw,28px);box-shadow:0 22px 70px #10070d88}
+.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.pill{font:12px Arial,sans-serif;color:#f4dce5;border:1px solid #805268;background:#4a2d40;border-radius:25px;padding:8px 13px}
+.game-area{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+.board-wrap{min-width:0}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:520px;margin:auto;touch-action:manipulation}
+.cell{aspect-ratio:1;border:1px solid #9a6c80;border-radius:8px;background:linear-gradient(145deg,#e5b4c4,#b97591);color:#45293a;font:bold clamp(15px,3vw,22px) Arial,sans-serif;cursor:pointer;box-shadow:inset 0 2px 3px #fff7,0 2px 3px #170c14;display:grid;place-items:center;padding:0;user-select:none}
+.cell:hover:not(.open){filter:brightness(1.1);transform:translateY(-1px)}
+.cell.open{background:#f5e7e8;border-color:#d9c2ca;box-shadow:none;cursor:default;color:#523447}
+.cell.open.empty{background:#e9d9dd}
+.cell.flag{background:linear-gradient(145deg,#e8c994,#c99b63)}
+.cell.mine{background:#9e526a;color:white}
+.cell:disabled{cursor:default}
+.n1{color:#3974a5}.n2{color:#43845c}.n3{color:#bb5266}.n4{color:#7250a0}.n5{color:#a05b32}.n6{color:#398b8b}.n7{color:#55313f}.n8{color:#777}
+.side{background:#2a1d28;border:1px solid #68465a;border-radius:18px;padding:18px;min-height:270px}
+.side h2{font-size:22px;font-weight:normal;text-align:center;margin:0 0 12px;color:#f4d8e1}
+.message{font-size:16px;line-height:1.65;text-align:center;color:#f7e8ec;min-height:115px;display:grid;place-items:center}
+.message small{display:block;color:var(--muted);font:12px/1.5 Arial,sans-serif;margin-top:10px}
+.tip{font:12px/1.6 Arial,sans-serif;color:var(--muted);text-align:center;margin-top:12px}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+button.action{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(135deg,#e8b2c2,#c77c98);color:#3c1d2d;font:14px Arial,sans-serif;font-weight:bold;cursor:pointer}
+button.action.secondary{background:#503044;color:#f8e7ed;border:1px solid #805268}
+.legend{text-align:center;color:var(--muted);font:12px Arial,sans-serif;margin-top:14px;line-height:1.6}
+.overlay{display:none;text-align:center;margin-top:18px;padding:17px;border:1px solid #b98a9b;border-radius:16px;background:#4b3041;line-height:1.7}
+.overlay.show{display:block}.overlay strong{color:#f0c4d1;font-size:21px;font-weight:normal}
+footer{text-align:center;color:#b997a6;font:12px Arial,sans-serif;margin:20px 0 5px}
+@media(max-width:680px){.game-area{grid-template-columns:1fr}.side{min-height:190px}.board{gap:3px}.cell{border-radius:5px}}
+</style></head>
+<body><main>
+<header><div class="kicker">особлива місія для двох</div><h1>Персональний сапер ♡</h1>
+<p class="lead">На полі заховалися маленькі послання для тебе. Відкривай клітинки, шукай безпечний шлях і збирай слова, які нагадують про нас. Та стережися мін — вони ховають кумедні любовні «штрафи».</p></header>
+<section class="panel">
+<div class="stats"><span class="pill">♡ 8 × 8 клітинок</span><span class="pill" id="mines">Міни: 10</span><span class="pill" id="flags">Прапорці: 0 / 10</span><span class="pill" id="safe">Відкрито: 0 / 54</span></div>
+<div class="game-area">
+ <div class="board-wrap"><div class="board" id="board" aria-label="Ігрове поле сапера"></div>
+  <div class="legend">Натисни, щоб відкрити клітинку. На комп'ютері правою кнопкою або довгим натисканням на телефоні — поставити прапорець 🚩</div>
+ </div>
+ <aside class="side"><h2 id="sideTitle">Твоє секретне поле</h2><div class="message" id="message">Кожна безпечна клітинка приховує маленьке послання. Починай з будь-якої — перший хід завжди безпечний. ❤️</div><div class="tip" id="tip">Цифра показує, скільки мін торкаються цієї клітинки.</div></aside>
+</div>
+<div class="controls"><button class="action secondary" id="restart">Нова гра</button><button class="action secondary" id="flagMode">🚩 Режим прапорців: вимкнено</button></div>
+<div class="overlay" id="end"></div>
+</section><footer>Тут можна програти раунд, але неможливо програти мою любов ❤️</footer>
+</main>
+<script>
+const W=8,H=8,MINES=10;
+const messages=[
+"Ти — моя улюблена людина для будь-яких пригод. ❤️",
+"Навіть коли ми в різних країнах, ти все одно поруч у моїх думках.",
+"Мені подобається, як ти вмієш мене розсмішити.",
+"Я досі усміхаюся, коли згадую наші найперші моменти.",
+"З тобою мені добре і в подорожах, і просто під ковдрою цілий день.",
+"Дякую, що часто знаходиш шлях до примирення. Я це ціную.",
+"Мені хочеться збирати з тобою не лише пазли, а й ціле життя зі спільних моментів.",
+"Ти мій улюблений напарник — навіть коли трохи зануда. 😘",
+"Я люблю наші спонтанні плани й те, як ти вмієш усе організувати.",
+"Якби можна було обрати компанію для кожного наступного дня — я знову обрала б тебе.",
+"Ти робиш звичайні дні особливими.",
+"Попереду ще стільки місць, у яких ми залишимо свої спогади.",
+"Мені подобається бути твоєю дівчиною. І так, це офіційне повідомлення. 💌",
+"Деякі подарунки я готую довго, бо хочу, щоб ти знову пережив наші найкращі миті.",
+"Мій улюблений план — той, у якому ми разом.",
+"Ти — моя людина. Навіть коли трохи дратуєш. Особливо тоді. ❤️",
+"Нехай у нас буде ще багато приводів сказати: «Пам'ятаєш той день?»",
+"Я хочу ще багато разів засинати поруч із тобою й прокидатися в обіймах.",
+"Ти вмієш знаходити відповіді навіть там, де я вже здалася.",
+"Мені не потрібна ідеальна пригода. Мені потрібен ти поруч."
+];
+const mineMessages=[
+"Ой! Любовна міна! 😈 Штраф: подаруй мені один поцілунок.",
+"Бабах! 💥 Ти потрапив на міну обіймів. Відпрацювати при зустрічі!",
+"Міна знайдена! Термінове завдання: сказати мені щось приємне.",
+"Обережно, це міна «я сумую». Штраф — обійми при першій нагоді.",
+"Є контакт! 😘 Тепер ти винен мені одне побачення."
+];
+let cells=[],first=true,gameOver=false,flagMode=false,opened=0,flagCount=0;
+const board=document.getElementById('board');
+function neighbors(i){let x=i%W,y=Math.floor(i/W),a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;let nx=x+dx,ny=y+dy;if(nx>=0&&nx<W&&ny>=0&&ny<H)a.push(ny*W+nx)}return a}
+function setup(){
+ cells=Array.from({length:W*H},()=>({mine:false,open:false,flag:false,n:0}));
+ first=true;gameOver=false;flagMode=false;opened=0;flagCount=0;
+ document.getElementById('end').classList.remove('show');document.getElementById('flagMode').textContent='🚩 Режим прапорців: вимкнено';
+ document.getElementById('sideTitle').textContent='Твоє секретне поле';
+ document.getElementById('message').textContent='Кожна безпечна клітинка приховує маленьке послання. Починай з будь-якої — перший хід завжди безпечний. ❤️';
+ document.getElementById('tip').textContent='Цифра показує, скільки мін торкаються цієї клітинки.';
+ render();stats();
+}
+function placeMines(safe){
+ let pool=Array.from({length:64},(_,i)=>i).filter(i=>i!==safe);
+ for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ pool.slice(0,MINES).forEach(i=>cells[i].mine=true);
+ cells.forEach((c,i)=>c.n=neighbors(i).filter(j=>cells[j].mine).length);
+}
+function render(){
+ board.innerHTML='';
+ cells.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='cell';b.type='button';
+  if(c.open){b.classList.add('open');if(c.mine){b.classList.add('mine');b.textContent='✹'}else if(c.n){b.textContent=c.n;b.classList.add('n'+c.n)}else{b.classList.add('empty');b.textContent=''}}
+  else if(c.flag){b.classList.add('flag');b.textContent='🚩'}
+  else b.textContent='';
+  b.disabled=gameOver||c.open;b.setAttribute('aria-label',`Клітинка ${i+1}`);
+  b.addEventListener('click',()=>tap(i));
+  b.addEventListener('contextmenu',e=>{e.preventDefault();toggleFlag(i)});
+  board.appendChild(b);
+ });
+}
+function tap(i){
+ if(gameOver||cells[i].open)return;
+ if(flagMode){toggleFlag(i);return}
+ if(cells[i].flag)return;
+ if(first){placeMines(i);first=false}
+ if(cells[i].mine){cells[i].open=true;render();lose(i);return}
+ reveal(i);render();stats();
+ if(opened===64-MINES)win();
+}
+function reveal(i){
+ if(cells[i].open||cells[i].flag||cells[i].mine)return;
+ cells[i].open=true;opened++;
+ if(cells[i].n===0)neighbors(i).forEach(j=>{if(!cells[j].open)reveal(j)});
+ let msg=messages.filter((_,k)=>!window.usedMessages?.includes(k));
+ if(!window.usedMessages)window.usedMessages=[];
+ if(msg.length===0){window.usedMessages=[];msg=messages.map((m,k)=>({m,k}))}else msg=msg.map((m)=>({m,k:messages.indexOf(m)}));
+ const chosen=msg[Math.floor(Math.random()*msg.length)];window.usedMessages.push(chosen.k);
+ document.getElementById('sideTitle').textContent='Ти знайшов послання ♡';
+ document.getElementById('message').textContent=chosen.m;
+ document.getElementById('tip').textContent='Збережи це маленьке нагадування. Відкривай наступні клітинки!';
+}
+function toggleFlag(i){if(gameOver||cells[i].open)return;cells[i].flag=!cells[i].flag;flagCount+=cells[i].flag?1:-1;render();stats()}
+function stats(){document.getElementById('flags').textContent=`Прапорці: ${flagCount} / ${MINES}`;document.getElementById('safe').textContent=`Відкрито: ${opened} / ${64-MINES}`}
+function lose(i){
+ gameOver=true;cells.forEach(c=>{if(c.mine)c.open=true});render();
+ document.getElementById('sideTitle').textContent='Любовна міна! 💣';
+ document.getElementById('message').textContent=mineMessages[Math.floor(Math.random()*mineMessages.length)];
+ document.getElementById('tip').textContent='Це лише гра. Спробуй ще раз — поле буде новим.';
+ const e=document.getElementById('end');e.innerHTML='<strong>Цього разу міна перемогла!</strong><br>Але в тебе є реванш. Натисни «Нова гра» й спробуй знову. ❤️';e.classList.add('show');
+}
+function win(){
+ gameOver=true;render();document.getElementById('sideTitle').textContent='Поле очищено! ♡';
+ document.getElementById('message').textContent='Ти знайшов усі безпечні клітинки! Найцінніше послання просте: я дуже щаслива, що ми є одне в одного. ❤️';
+ document.getElementById('tip').textContent='Місія виконана. Тепер час на обійми.';
+ const e=document.getElementById('end');e.innerHTML='<strong>Ти сапер мого серця!</strong><br>Усі послання знайдено. Твій головний приз — мої обійми й ще багато наших пригод. 💗';e.classList.add('show');
+}
+document.getElementById('restart').addEventListener('click',()=>{window.usedMessages=[];setup()});
+document.getElementById('flagMode').addEventListener('click',e=>{flagMode=!flagMode;e.currentTarget.textContent=`🚩 Режим прапорців: ${flagMode?'увімкнено':'вимкнено'}`;document.getElementById('tip').textContent=flagMode?'Натискай на клітинки, де, на твою думку, є міни.':'Натисни на клітинку, щоб відкрити її.'});
+setup();
+</script></body></html>
