@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Магазин без грошей — крамничка для двох</title>
+<style>
+:root{--ink:#4c3c3e;--wine:#79535c;--rose:#c58e96;--pink:#f2dddd;--cream:#fffaf5;--gold:#c7a66f;--sage:#aab5a0}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f0e9;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.hero{padding:44px 18px 35px;text-align:center;background:radial-gradient(circle at 15% 20%,#f3d9d9,transparent 30%),radial-gradient(circle at 85% 80%,#e8e9dc,transparent 32%),#f8eee8}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a37a7d}
+h1{font-weight:normal;font-size:clamp(39px,7vw,68px);line-height:1.03;color:var(--wine);margin:15px 0}
+h1 em{font-style:normal;color:#c58b91}
+.hero p{max-width:610px;margin:0 auto;color:#806d6c;font-size:16px;line-height:1.7}
+.stamp{display:inline-block;margin-top:18px;padding:8px 15px;border:1px solid #d9b7ae;border-radius:30px;color:#a47778;font:10px Arial,sans-serif;letter-spacing:1.5px}
+.wrap{max-width:1120px;margin:auto;padding:26px 16px 55px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.intro{font-size:14px;color:#8a7774}
+.cartbtn{border:0;border-radius:30px;background:#815c64;color:white;padding:12px 18px;font:12px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 18px #79535c25}
+.cartbtn b{display:inline-grid;place-items:center;margin-left:7px;width:22px;height:22px;border-radius:50%;background:#fff3ee;color:#815c64}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--cream);border:1px solid #eadbd4;border-radius:20px;padding:19px;display:flex;flex-direction:column;min-height:270px;box-shadow:0 8px 24px #74534b0a;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #74534b14}
+.emoji{height:76px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#f8e9e5,#f1eee4);font-size:39px;margin-bottom:15px}
+.category{font:9px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase;color:#b08080}
+h2{font-size:21px;font-weight:normal;color:var(--wine);margin:7px 0}
+.desc{font-size:13px;line-height:1.6;color:#857471;margin:0 0 15px;flex:1}
+.price{font:11px Arial,sans-serif;color:#a27c67;margin-bottom:12px}
+.add{border:1px solid #c99598;background:#fff8f4;color:#986b72;border-radius:25px;padding:10px 13px;font:11px Arial,sans-serif;cursor:pointer;transition:.15s}
+.add:hover,.add.selected{background:#bd858c;color:white}
+.bottom-note{margin-top:28px;padding:22px;border-radius:20px;background:#eee9df;text-align:center}
+.bottom-note strong{display:block;font-size:22px;font-weight:normal;color:var(--wine);margin-bottom:7px}
+.bottom-note p{font-size:14px;color:#857571;line-height:1.6;margin:0}
+.overlay{position:fixed;inset:0;background:#38282d80;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.overlay.show{display:flex}
+.modal{background:#fffaf5;border-radius:22px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:24px;box-shadow:0 20px 70px #24171b55}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal h2{font-size:27px;margin:0 0 14px}
+.close{border:0;background:#f3e4e0;color:#8b626a;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
+.empty{text-align:center;color:#9b8581;padding:30px 10px;line-height:1.7}
+.line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eee1dc}
+.line .e{font-size:24px}
+.line .txt{flex:1;font-size:14px}
+.remove{border:0;background:transparent;color:#b27b80;cursor:pointer;font:11px Arial,sans-serif}
+.checkout{width:100%;border:0;border-radius:28px;padding:13px;background:#815c64;color:white;font:12px Arial,sans-serif;letter-spacing:.5px;margin-top:18px;cursor:pointer}
+.checkout:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center;padding:20px 8px}
+.result .big{font-size:48px}
+.result h3{font-size:25px;font-weight:normal;color:var(--wine)}
+.result p{line-height:1.7;color:#806f6d;font-size:14px}
+.footer{text-align:center;padding:25px 12px 0;color:#a17c7e;font-size:12px;line-height:1.7}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.card{min-height:240px}.hero{padding-top:34px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="kicker">особлива крамничка · тільки для нас двох</div>
+ <h1>Магазин <em>без грошей</em></h1>
+ <p>Тут не приймають картки, готівку й промокоди. У нас своя валюта — час разом, обійми, поцілунки та маленькі пригоди. Обирай, що хочеш отримати, а я постараюся це здійснити. ♡</p>
+ <div class="stamp">УСЕ БЕЗКОШТОВНО · ОПЛАТА ЛЮБОВ’Ю</div>
+</header>
+<main class="wrap">
+ <div class="toolbar">
+  <div class="intro">Обирай бажання — вони потраплять у твій кошик.</div>
+  <button class="cartbtn" onclick="openCart()">Мій кошик <b id="count">0</b></button>
+ </div>
+ <section class="grid" id="products"></section>
+ <div class="bottom-note">
+  <strong>Умови нашого магазину</strong>
+  <p>Лімітів на любов немає. Товари можна замовляти повторно, доставка — під час наступної зустрічі або при першій нагоді. Найцінніше тут не продається, а дарується. 💗</p>
+ </div>
+ <div class="footer">Дякую, що завітав до моєї крамнички.<br>Твоя найулюбленіша продавчиня ♡</div>
+</main>
+<div class="overlay" id="overlay" onclick="backdrop(event)">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="modalhead"><h2 id="cartTitle">Твій кошик бажань</h2><button class="close" onclick="closeCart()" aria-label="Закрити">×</button></div>
+  <div id="cartItems"></div>
+  <button class="checkout" id="checkout" onclick="checkout()">Оформити замовлення ♡</button>
+ </div>
+</div>
+<script>
+const products=[
+ {e:"🫂",c:"Ніжність",n:"Обійми без таймера",d:"Обійматися стільки, скільки захочеться. Без поспіху й без фрази «ну все, відпускай».",p:"1 довжелезне обіймання"},
+ {e:"💋",c:"Ніжність",n:"Поцілунки на додачу",d:"Кілька поцілунків просто так. Кількість визначається настроєм, але точно не буде замалою.",p:"Безліміт"},
+ {e:"🛋️",c:"Час удвох",n:"День лінивих котиків",d:"Лежати поруч, дивитися щось, замовити смаколики й не будувати жодних планів.",p:"1 цілий день"},
+ {e:"☕",c:"Побачення",n:"Кава і довга розмова",d:"Знайти затишне місце, взяти улюблені напої та говорити про все на світі.",p:"1 побачення"},
+ {e:"🌙",c:"Побачення",n:"Нічна прогулянка",d:"Гуляти вечірнім містом, триматися за руки й повертатися додому без поспіху.",p:"1 вечір"},
+ {e:"🎬",c:"Час удвох",n:"Кіно з моїми обіймами",d:"Фільм, плед, щось смачненьке і я, яка, можливо, засне на твоєму плечі.",p:"1 кіносеанс"},
+ {e:"🍓",c:"Смаколики",n:"Сніданок у ліжко",d:"Прокинутися без будильника й отримати смачний сніданок просто в ліжко.",p:"1 сніданок"},
+ {e:"🧭",c:"Пригоди",n:"Спонтанна пригода",d:"Ти обираєш напрямок, я беру тебе за руку — і ми вирушаємо досліджувати щось нове.",p:"1 пригода"},
+ {e:"🚗",c:"Пригоди",n:"Поїздка-сюрприз",d:"Маленька подорож без зайвих планів. За маршрут і навігацію відповідаєш ти, мій організатор.",p:"1 поїздка"},
+ {e:"💌",c:"Особливе",n:"Лист від мене",d:"Справжній лист із теплими словами, який можна перечитувати, коли сумуєш.",p:"1 лист"},
+ {e:"🎁",c:"Особливе",n:"Сюрприз без приводу",d:"Маленький подарунок, обраний із думкою про тебе. Просто тому, що ти є.",p:"1 сюрприз"},
+ {e:"✨",c:"Особливе",n:"Вечір тільки для нас",d:"Телефони вбік, усі справи зачекають. Цей час належить тільки нам.",p:"1 особливий вечір"}
+];
+const chosen=[];
+const root=document.getElementById('products');
+products.forEach((p,i)=>{
+ const card=document.createElement('article');card.className='card';
+ card.innerHTML=`<div class="emoji">${p.e}</div><div class="category">${p.c}</div><h2>${p.n}</h2><p class="desc">${p.d}</p><div class="price">Ціна: ${p.p}</div><button class="add" id="add${i}" onclick="addItem(${i})">Додати до кошика +</button>`;
+ root.appendChild(card);
+});
+function addItem(i){chosen.push(i);document.getElementById('count').textContent=chosen.length;const b=document.getElementById('add'+i);b.classList.add('selected');b.textContent='Додано ♡';setTimeout(()=>{b.classList.remove('selected');b.textContent='Додати до кошика +'},900)}
+function openCart(){renderCart();document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('overlay').classList.remove('show')}
+function backdrop(e){if(e.target.id==='overlay')closeCart()}
+function renderCart(){
+ const el=document.getElementById('cartItems');
+ if(!chosen.length){el.innerHTML='<div class="empty">Твій кошик поки порожній.<br>Можливо, там чекають обійми? ♡</div>';document.getElementById('checkout').disabled=true;return}
+ el.innerHTML=chosen.map((i,k)=>`<div class="line"><span class="e">${products[i].e}</span><span class="txt">${products[i].n}</span><button class="remove" onclick="removeItem(${k})">Прибрати</button></div>`).join('');
+ document.getElementById('checkout').disabled=false;
+}
+function removeItem(k){chosen.splice(k,1);document.getElementById('count').textContent=chosen.length;renderCart()}
+function checkout(){
+ if(!chosen.length)return;
+ const names=chosen.map(i=>products[i].n);
+ document.getElementById('cartTitle').textContent='Замовлення прийнято!';
+ document.getElementById('cartItems').innerHTML=`<div class="result"><div class="big">💌</div><h3>Бажання офіційно замовлені!</h3><p>${names.map(x=>'♡ '+x).join('<br>')}<br><br>Оплату не потрібно. Просто дочекайся нашої зустрічі — і почнемо виконувати цей список. Люблю тебе!</p></div>`;
+ document.getElementById('checkout').textContent='Чудово ♡';document.getElementById('checkout').onclick=()=>{chosen.length=0;document.getElementById('count').textContent='0';document.getElementById('cartTitle').textContent='Твій кошик бажань';document.getElementById('checkout').textContent='Оформити замовлення ♡';document.getElementById('checkout').onclick=checkout;closeCart()};
+}
+</script>
+</body>
+</html>
