@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інструкція з користування моїм серцем</title>
+<style>
+:root{--wine:#754b55;--rose:#c88f98;--blush:#f3dfe0;--paper:#fffaf5;--ink:#514047;--muted:#927e80;--gold:#c9a56d;--sage:#a9b5a0}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px 50px;background:radial-gradient(circle at 10% 10%,#f4dfe0 0,transparent 28%),radial-gradient(circle at 90% 85%,#e7e9df 0,transparent 30%),#f7f0e9;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:900px;margin:auto}
+.hero{text-align:center;padding:28px 10px 26px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a77c82}
+h1{font-weight:normal;font-size:clamp(37px,7vw,68px);line-height:1.04;color:var(--wine);margin:15px auto 12px;max-width:760px}
+h1 em{color:var(--rose);font-style:normal}
+.lead{max-width:600px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
+.heart-art{width:130px;height:110px;margin:15px auto 0;position:relative}
+.heart-art svg{width:100%;height:100%;filter:drop-shadow(0 8px 10px #a65f6b25)}
+.sheet{background:rgba(255,250,245,.92);border:1px solid #ead7d3;border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 20px 55px #78545a16}
+.notice{display:flex;gap:13px;align-items:center;padding:15px 17px;border-radius:16px;background:#f7e9e6;margin-bottom:22px}
+.notice .icon{font-size:25px}
+.notice p{margin:0;font-size:14px;line-height:1.55;color:#7b6266}
+.section{border-top:1px solid #eedfda;padding:21px 0}
+.section:first-of-type{border-top:0}
+.head{display:flex;align-items:center;gap:13px;margin-bottom:11px}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f1dfdf;color:#a36f78;font:12px Arial,sans-serif;flex-shrink:0}
+h2{font-size:23px;font-weight:normal;color:var(--wine);margin:0}
+.section p{font-size:15px;line-height:1.75;margin:7px 0;color:#6f5c5d}
+.illustration{float:right;width:108px;height:90px;margin:0 0 8px 14px;border-radius:18px;background:#f7e9e5;display:grid;place-items:center;font-size:42px}
+details{margin-top:12px;border:1px solid #ead8d3;border-radius:13px;background:#fffdfa;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:13px 15px;color:#956a70;font:12px Arial,sans-serif;letter-spacing:.5px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right;font-size:16px}
+details[open] summary:after{content:"−"}
+.detail{padding:0 15px 14px;font-size:14px;line-height:1.7;color:#756267}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:7px 11px;border-radius:20px;background:#f4e6e2;color:#956b70;font:11px Arial,sans-serif}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.check{padding:12px;border:1px solid #eadbd5;border-radius:13px;background:#fffdfa;font-size:14px;line-height:1.5;display:flex;gap:9px;align-items:flex-start}
+.check input{accent-color:#bd858c;margin-top:3px}
+.check.done{background:#f0f3eb;color:#83907c;text-decoration:line-through}
+.love-note{margin:22px 0 0;padding:23px;border-radius:19px;background:linear-gradient(135deg,#f4e4e2,#f8eee5);text-align:center}
+.love-note h2{font-size:25px;margin-bottom:9px}
+.love-note p{font-size:15px;line-height:1.8;margin:0;color:#765d61}
+.footer{text-align:center;padding:23px 8px 0;color:#a27b7e;font-size:13px;line-height:1.7}
+button{border:1px solid #c89499;background:#bd858c;color:white;padding:11px 18px;border-radius:25px;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:.4px;margin-top:14px}
+button:hover{filter:brightness(1.04)}
+@media(max-width:600px){.checklist{grid-template-columns:1fr}.illustration{width:78px;height:72px;font-size:33px}.section p{font-size:14px}}
+@media print{body{background:white;padding:0}.sheet{box-shadow:none}.section{break-inside:avoid}details .detail{display:block}button{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+ <div class="kicker">особистий документ · доступ лише для одного хитруна</div>
+ <div class="heart-art" aria-hidden="true">
+ <svg viewBox="0 0 140 115" xmlns="http://www.w3.org/2000/svg">
+ <path d="M70 103C58 91 12 62 12 34 12 10 43 2 62 23L70 32 78 23C97 2 128 10 128 34c0 28-46 57-58 69Z" fill="#d99ca1" stroke="#a96f7b" stroke-width="2"/>
+ <path d="M70 91C56 78 25 57 25 36c0-13 14-20 27-12" fill="none" stroke="#f8e6e3" stroke-width="4" stroke-linecap="round"/>
+ <path d="M91 16l5-9m9 19 10-3M37 12l-5-7" stroke="#c9a56d" stroke-width="2" stroke-linecap="round"/>
+ <path d="M70 42c-7-9-20-4-20 6 0 11 20 24 20 24s20-13 20-24c0-10-13-15-20-6Z" fill="#f8e8e4"/>
+ </svg>
+ </div>
+ <h1>Інструкція з користування<br><em>моїм серцем</em></h1>
+ <p class="lead">Для людини, яка вже два роки має до нього доступ. Увага: інструкція не гарантує, що я перестану ображатися, ревнувати або красти твої обійми.</p>
+</header>
+<section class="sheet">
+ <div class="notice"><div class="icon">💌</div><p><b>Важливо:</b> це не технічний пристрій. Не потребує зарядки, але дуже добре працює від твоєї уваги, обіймів і відчуття, що ми — одна команда, навіть коли між нами різні країни.</p></div>
+
+ <section class="section">
+  <div class="head"><div class="num">01</div><h2>Запуск системи</h2></div>
+  <div class="illustration">🌷</div>
+  <p>Моє серце найкраще запускається з простого: скажи, що скучив, обійми міцніше, ніж зазвичай, і не відпускай одразу. Якщо я мовчу — це не завжди означає, що нічого не відбувається. Іноді всередині просто цілий сезон серіалу.</p>
+  <details><summary>Додаткові налаштування запуску</summary><div class="detail">Працюють щирі слова, маленькі знаки уваги, спільні дурниці та твоє фірмове вміння мене розсмішити. Надмірна офіційність не підтримується.</div></details>
+ </section>
+
+ <section class="section">
+  <div class="head"><div class="num">02</div><h2>Як поводитися, коли я ображаюся</h2></div>
+  <div class="illustration">🥺</div>
+  <p>Так, я можу образитися швидше, ніж ти встигнеш зрозуміти, що сталося. Не потрібно одразу проводити розслідування на 48 сторінок. Просто покажи, що тобі не байдуже, вислухай мене й не зникай.</p>
+  <p>Ти часто миришся першим — і я це помічаю. Навіть якщо іноді роблю вигляд, що ще трішечки сердита.</p>
+  <details><summary>Секретний протокол примирення</summary><div class="detail">Обійми → спокійно поговорити → трохи пожартувати, якщо момент підходить → ще раз обійняти. Не пропускай перший і останній пункти.</div></details>
+ </section>
+
+ <section class="section">
+  <div class="head"><div class="num">03</div><h2>Особливості характеру</h2></div>
+  <div class="illustration">🎭</div>
+  <p>Я емоційна, іноді ревнива й можу надто багато думати. Ти — той самий «зануда», який часом дивиться на все набагато спокійніше. І, як не дивно, саме цей баланс нам пасує.</p>
+  <div class="pills"><span class="pill">емоції — без обмежень</span><span class="pill">ревнощі — іноді</span><span class="pill">гумор — обов’язково</span><span class="pill">ніжність — щодня</span></div>
+ </section>
+
+ <section class="section">
+  <div class="head"><div class="num">04</div><h2>Режими роботи</h2></div>
+  <div class="illustration">🧸</div>
+  <p><b>Режим «не рухаймося»:</b> лежати разом цілий день, обійматися й нікуди не поспішати.</p>
+  <p><b>Режим «куди ми знову залізли?»:</b> активно шастати, їхати кудись, гуляти й збирати нові історії. У цьому режимі відповідальним за маршрут призначаєшся ти, бо я можу загубитися ще на етапі планування.</p>
+  <details><summary>Як обрати правильний режим</summary><div class="detail">Якщо ми втомилися — плед і спокій. Якщо з’явилася нагода кудись поїхати — збирайся, я вже подумки там. Найкращий варіант — чергувати обидва.</div></details>
+ </section>
+
+ <section class="section">
+  <div class="head"><div class="num">05</div><h2>Дистанційне керування</h2></div>
+  <div class="illustration">🌍</div>
+  <p>Коли ми в різних країнах, серце переходить у режим очікування зустрічі. Йому потрібні дзвінки, повідомлення, плани й нагадування, що відстань — це тимчасово, а ми — ні.</p>
+  <p>Не обов’язково постійно вигадувати щось особливе. Іноді достатньо почути твій голос і знати, як минув твій день.</p>
+ </section>
+
+ <section class="section">
+  <div class="head"><div class="num">06</div><h2>Технічне обслуговування</h2></div>
+  <div class="illustration">🫶</div>
+  <p>Щоб усе працювало добре, час від часу потрібно:</p>
+  <div class="checklist" id="checks">
+   <label class="check"><input type="checkbox"> Обіймати мене довше, ніж на три секунди.</label>
+   <label class="check"><input type="checkbox"> Казати щось ніжне просто так.</label>
+   <label class="check"><input type="checkbox"> Смішити мене, навіть коли я серйозна.</label>
+   <label class="check"><input type="checkbox"> Планувати нашу наступну зустріч.</label>
+   <label class="check"><input type="checkbox"> Іноді самому вигадувати побачення.</label>
+   <label class="check"><input type="checkbox"> Нагадувати, що ми на одному боці.</label>
+  </div>
+ </section>
+
+ <div class="love-note">
+  <h2>Гарантія та умови користування ♡</h2>
+  <p>Серце не підлягає поверненню, обміну чи передачі іншому користувачу. Термін дії — безстроковий. У разі сумнівів дивитися на всі наші спогади, згадувати, скільки всього ми вже пройшли, і продовжувати створювати нові.</p>
+ </div>
+ <div class="footer">Інструкцію складено з любов’ю. Версія 2.0 — два роки разом.<br><b>Твоя. І це, здається, найголовніший пункт. ❤️</b><br><button onclick="window.print()">Зберегти або роздрукувати</button></div>
+</section>
+</main>
+<script>
+document.querySelectorAll('.check input').forEach(input=>input.addEventListener('change',()=>input.parentElement.classList.toggle('done',input.checked)));
+</script>
+</body>
+</html>
