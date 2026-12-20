@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Романтичне казино ♡</title>
+<style>
+:root{--wine:#421d31;--wine2:#612b46;--rose:#e6a6b9;--gold:#e7c98e;--cream:#fff8f3;--muted:#d9bdc8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at 50% 5%,#75445d 0,transparent 34%),linear-gradient(145deg,#21131d,#351b2a 70%,#20141d);color:var(--cream);font-family:Georgia,serif}
+main{width:min(900px,100%);margin:auto}
+header{text-align:center;padding:18px 8px 22px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(38px,7vw,62px);font-weight:normal;margin:12px 0 8px}
+.lead{font-size:17px;line-height:1.65;color:var(--muted);max-width:600px;margin:auto}
+.panel{background:linear-gradient(145deg,#49283a,#351f2d);border:1px solid #8b586d;border-radius:26px;padding:clamp(16px,4vw,30px);box-shadow:0 22px 70px #10070d88}
+.topline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.pill{font:12px Arial,sans-serif;color:#f4dce5;border:1px solid #805268;background:#512d40;border-radius:25px;padding:8px 13px}
+.stage{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:24px;align-items:center}
+.wheelbox{display:grid;place-items:center;padding:10px}
+.wheel-frame{width:min(100%,370px);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.pointer{position:absolute;top:-4px;z-index:5;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:0;border-bottom:29px solid var(--gold);filter:drop-shadow(0 3px 3px #160b12)}
+canvas{width:100%;height:100%;filter:drop-shadow(0 12px 18px #160b1280)}
+.spin{position:absolute;z-index:3;width:29%;aspect-ratio:1;border-radius:50%;border:4px solid #f5dfb1;background:radial-gradient(circle at 35% 30%,#f6d9e2,#b66a87 75%);color:#4a2135;font: bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px #140b12a8}
+.spin:disabled{opacity:.65;cursor:wait}
+.right{background:#2c1b26;border:1px solid #70465a;border-radius:20px;padding:22px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.category{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-align:center}
+.question{font-size:clamp(23px,3.5vw,31px);line-height:1.4;text-align:center;margin:18px 0;color:#fff1ed}
+.hint{font:13px Arial,sans-serif;color:#c8aab6;text-align:center;line-height:1.5}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+button.action{border:0;border-radius:13px;padding:13px 18px;background:linear-gradient(135deg,#e8b2c2,#c77c98);color:#3c1d2d;font:14px Arial,sans-serif;font-weight:bold;cursor:pointer}
+button.action.secondary{background:#503044;color:#f8e7ed;border:1px solid #805268}
+button:disabled{opacity:.5;cursor:not-allowed}
+.history{margin-top:22px;border-top:1px solid #70465a;padding-top:15px}
+.history h3{font-weight:normal;text-align:center;color:#e8cbd5;font-size:18px}
+.historylist{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.historylist span{font:11px Arial,sans-serif;color:#e3c6d1;border:1px solid #70465a;border-radius:20px;padding:6px 9px}
+.footer{text-align:center;color:#b997a6;font:12px Arial,sans-serif;margin:20px 0 5px}
+@media(max-width:680px){.stage{grid-template-columns:1fr;gap:8px}.wheel-frame{width:min(78vw,330px)}.right{min-height:240px}}
+</style></head>
+<body><main>
+<header><div class="kicker">ставки приймаються лише на кохання</div><h1>Романтичне казино ♡</h1>
+<p class="lead">Крути рулетку й отримуй запитання для нас двох. Тут немає програшів — тільки цікаві розмови, несподівані зізнання та ідеї для наступних зустрічей.</p></header>
+<section class="panel">
+<div class="topline"><span class="pill">🎰 12 секторів</span><span class="pill" id="round">Раунд 0</span><span class="pill">♡ Без програшу</span></div>
+<div class="stage">
+<div class="wheelbox"><div class="wheel-frame"><div class="pointer"></div><canvas id="wheel" width="700" height="700"></canvas><button class="spin" id="spin">КРУТИ<br>РУЛЕТКУ</button></div></div>
+<div class="right">
+<div class="category" id="category">ТВОЯ СТАВКА — НАС ДВОХ</div>
+<div class="question" id="question">Цікаво, яке запитання випаде саме нам?</div>
+<div class="hint" id="hint">Натисни кнопку в центрі рулетки й дочекайся результату.</div>
+<div class="actions"><button class="action secondary" id="again" disabled>Наступне запитання</button></div>
+</div></div>
+<div class="history"><h3>Наші випалі запитання</h3><div class="historylist" id="history"><span>Поки порожньо — час зробити перший оберт ♡</span></div></div>
+</section>
+<div class="footer">Головний джекпот — час, проведений разом ❤️</div>
+</main>
+<script>
+const slices=[
+ {name:"Спогади",color:"#8f4964",qs:["Який наш спільний день ти хотів би пережити ще раз?","Який момент зі мною ти згадуєш, коли сумуєш?","Яка наша пригода вийшла зовсім не так, як планували, але стала особливою?"]},
+ {name:"Мрії",color:"#b96b83",qs:["Яке місце ти мрієш побачити разом зі мною?","Яку одну спільну мрію нам варто здійснити наступною?","Як би виглядав наш ідеальний дім, якби ми могли обрати будь-де?"]},
+ {name:"Побачення",color:"#6d354e",qs:["Яке незвичайне побачення ти хотів би влаштувати нам?","Якби в нас був цілий вільний день без обмежень, куди б ми вирушили?","Яке побачення з фільму ти хотів би повторити зі мною?"]},
+ {name:"Зізнання",color:"#a75a76",qs:["За що ти найбільше вдячний нашим стосункам?","Яку мою рису ти полюбив не одразу, але тепер цінуєш?","Що ти давно хотів мені сказати, але все не знаходив моменту?"]},
+ {name:"Флірт",color:"#7b3e59",qs:["Що я роблю, від чого ти досі усміхаєшся?","Який мій образ тобі особливо подобається?","Який поцілунок ти пам'ятаєш найкраще?"]},
+ {name:"Фантазія",color:"#c17c91",qs:["Якби ми могли телепортуватися на вечір у будь-яке місце, куди б ти мене забрав?","Якби про нас зняли фільм, як би він називався?","Якби ми помінялися характерами на день, що було б найсмішнішим?"]},
+ {name:"Команда",color:"#8b5267",qs:["У чому ми найкраще доповнюємо одне одного?","Яку нову традицію ти хотів би започаткувати для нас?","Яку справу ти хотів би навчитися робити разом зі мною?"]},
+ {name:"Ніжність",color:"#b36b80",qs:["Який маленький прояв турботи для тебе найцінніший?","Що допомагає тобі відчувати мою любов, навіть коли ми далеко?","Який звичайний момент удвох для тебе затишніший за будь-яке свято?"]},
+ {name:"Пригоди",color:"#71354f",qs:["Яку спонтанну витівку нам варто зробити?","Який вид активного відпочинку ми ще не пробували разом?","Якби завтра ми вирушили в дорогу, що обов'язково взяли б із собою?"]},
+ {name:"Майбутнє",color:"#a85d79",qs:["Яку маленьку звичку ти хотів би мати в нашому спільному житті?","Що ти найбільше чекаєш у нашому майбутньому?","Який звичайний вечір через п'ять років ти хотів би прожити зі мною?"]},
+ {name:"Сміх",color:"#96516b",qs:["Яка моя звичка тебе смішить, але ти не хочеш, щоб я її змінювала?","Яку безглузду пригоду нам варто спеціально влаштувати?","Якби ми мали власне реаліті-шоу, за що глядачі нас любили б?"]},
+ {name:"Сюрприз",color:"#c17c91",qs:["Придумай мені маленький сюрприз, який можна здійснити вже під час наступної зустрічі.","Назви одну річ, яку хочеш зробити зі мною вперше.","Обери: нічна прогулянка, спонтанна поїздка чи побачення вдома — і поясни чому."]}
+];
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d'),cx=350,cy=350,r=330;
+let angle=0,spinning=false,round=0,history=[];
+function draw(){
+ ctx.clearRect(0,0,700,700);
+ const step=Math.PI*2/slices.length;
+ slices.forEach((s,i)=>{
+  const a=angle+i*step-Math.PI/2;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+step);ctx.closePath();ctx.fillStyle=s.color;ctx.fill();
+  ctx.strokeStyle="#f0d3b0";ctx.lineWidth=4;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(a+step/2);ctx.textAlign="right";ctx.fillStyle="#fff7f2";ctx.font="bold 21px Georgia";ctx.shadowColor="#351323";ctx.shadowBlur=3;ctx.fillText(s.name, r-25,8);ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(cx,cy,47,0,Math.PI*2);ctx.fillStyle="#f2d6df";ctx.fill();ctx.strokeStyle="#f0d3b0";ctx.lineWidth=6;ctx.stroke();
+ ctx.fillStyle="#6c344c";ctx.textAlign="center";ctx.font="30px Georgia";ctx.fillText("♡",cx,cy+11);
+}
+draw();
+function spin(){
+ if(spinning)return;spinning=true;document.getElementById('spin').disabled=true;document.getElementById('again').disabled=true;
+ const extra=7+Math.random()*5, target=angle+extra*Math.PI*2+Math.random()*Math.PI*2;
+ const start=angle,diff=target-start,duration=4300,startTime=performance.now();
+ function frame(now){let t=Math.min(1,(now-startTime)/duration),ease=1-Math.pow(1-t,4);angle=start+diff*ease;draw();if(t<1)requestAnimationFrame(frame);else{angle=angle%(Math.PI*2);spinning=false;showResult();document.getElementById('spin').disabled=false;document.getElementById('again').disabled=false}}
+ requestAnimationFrame(frame);
+}
+function showResult(){
+ const step=2*Math.PI/slices.length;
+ // Pointer is at the top. Determine the sector under it after rotation.
+ let normalized=((Math.PI/2-angle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+ const idx=Math.floor(normalized/step)%slices.length;
+ const s=slices[idx],q=s.qs[Math.floor(Math.random()*s.qs.length)];
+ document.getElementById('category').textContent="♡ "+s.name+" ♡";
+ document.getElementById('question').textContent=q;
+ document.getElementById('hint').textContent="Відповідайте по черзі або обговоріть разом. А потім крутіть знову.";
+ round++;document.getElementById('round').textContent="Раунд "+round;
+ history.unshift(s.name+": "+q);document.getElementById('history').innerHTML=history.slice(0,5).map(x=>`<span>${esc(x)}</span>`).join('');
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('spin').addEventListener('click',spin);
+document.getElementById('again').addEventListener('click',spin);
+</script></body></html>
