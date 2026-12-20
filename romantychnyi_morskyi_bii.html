@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Романтичний морський бій ♡</title>
+<style>
+:root{--navy:#142b43;--sea:#1e4963;--sea2:#28627a;--foam:#e9f4f3;--sand:#e8cda5;--coral:#e99bad;--ink:#183246;--muted:#a9c4cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 0,#3a7185 0,transparent 34%),radial-gradient(circle at 90% 90%,#254b65 0,transparent 30%),linear-gradient(145deg,#10263c,#19384f 70%,#102638);font-family:Georgia,serif;color:#f4fbfa}
+main{width:min(940px,100%);margin:auto}
+header{text-align:center;padding:18px 8px 22px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--sand)}
+h1{font-size:clamp(37px,7vw,60px);font-weight:normal;margin:12px 0 8px}
+.lead{max-width:650px;margin:auto;color:#c4d9df;font-size:16px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#24465b,#19354a);border:1px solid #547b8d;border-radius:25px;padding:clamp(14px,3vw,28px);box-shadow:0 22px 70px #07152199}
+.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.pill{font:12px Arial,sans-serif;color:#f3e8d6;border:1px solid #668b99;background:#1c3d52;border-radius:25px;padding:8px 13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.board-wrap{min-width:0}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:520px;margin:auto}
+.cell{aspect-ratio:1;border:1px solid #82adba;border-radius:8px;background:linear-gradient(145deg,#80b9c6,#4b8da4);color:#15394e;font:bold clamp(14px,3vw,21px) Arial,sans-serif;cursor:pointer;box-shadow:inset 0 2px 3px #fff8,0 2px 4px #0c2432;display:grid;place-items:center;padding:0;user-select:none;transition:filter .12s,transform .12s}
+.cell:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.cell:disabled{cursor:default}
+.cell.miss{background:#d9e9e8;color:#557986;box-shadow:none;border-color:#b5d0d1}
+.cell.hit{background:linear-gradient(145deg,#f4b0b7,#d9788c);color:#662e43;border-color:#f4c5c8;box-shadow:0 0 10px #ed9bad66}
+.cell.sunk{background:linear-gradient(145deg,#e8cda5,#c9a66e);color:#553f24;border-color:#f2dfbd}
+.side{background:#142d42;border:1px solid #527588;border-radius:18px;padding:18px;min-height:310px;display:flex;flex-direction:column;justify-content:center}
+.side h2{font-size:22px;font-weight:normal;text-align:center;margin:0 0 12px;color:#f3d9b4}
+.message{font-size:16px;line-height:1.7;text-align:center;color:#edf7f5;min-height:140px;display:grid;place-items:center}
+.message small{display:block;color:#abc5ce;font:12px/1.5 Arial,sans-serif;margin-top:9px}
+.tip{font:12px/1.6 Arial,sans-serif;color:#a9c4cf;text-align:center;margin-top:12px}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+button.action{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(135deg,#f0cda0,#dba978);color:#263b46;font:14px Arial,sans-serif;font-weight:bold;cursor:pointer}
+button.action.secondary{background:#1b3b51;color:#e8f3f3;border:1px solid #668b99}
+.legend{text-align:center;color:#b7d0d6;font:12px Arial,sans-serif;margin-top:14px;line-height:1.6}
+.end{display:none;text-align:center;margin-top:18px;padding:18px;border:1px solid #c9a875;border-radius:16px;background:#294b5a;line-height:1.75}
+.end.show{display:block}.end strong{color:#f1d3a7;font-size:22px;font-weight:normal}
+footer{text-align:center;color:#9dbac4;font:12px Arial,sans-serif;margin:20px 0 5px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.side{min-height:220px}.board{gap:3px}.cell{border-radius:5px}}
+</style></head>
+<body><main>
+<header><div class="kicker">курс на наші спільні пригоди</div><h1>Романтичний морський бій ♡</h1>
+<p class="lead">У морі заховалися наші маленькі сюрпризи. Знаходь кораблі, влучай у ціль і відкривай послання. Кожне влучання наближає тебе до головного скарбу. ⚓</p></header>
+<section class="panel">
+<div class="stats"><span class="pill">⚓ Поле 8 × 8</span><span class="pill" id="ships">Кораблі: 4</span><span class="pill" id="hits">Влучання: 0 / 8</span><span class="pill" id="shots">Постріли: 0</span></div>
+<div class="layout">
+ <div class="board-wrap"><div class="board" id="board" aria-label="Ігрове поле морського бою"></div>
+  <div class="legend">Натискай на клітинки, щоб зробити постріл. 🚢 — влучання · ○ — повз · ✨ — корабель потоплено.</div>
+ </div>
+ <aside class="side"><h2 id="sideTitle">Капітане, обирай ціль!</h2><div class="message" id="message">На полі заховано 4 кораблі. У кожному влучанні — маленький сюрприз від мене. Знайди всі кораблі, щоб дістатися до скарбу. ❤️</div><div class="tip" id="tip">Флот: один корабель на 3 клітинки, два на 2 та один на 1.</div></aside>
+</div>
+<div class="controls"><button class="action secondary" id="restart">Нова морська пригода</button></div>
+<div class="end" id="end"></div>
+</section><footer>Найкращий скарб — це ми. ❤️</footer>
+</main>
+<script>
+const W=8,H=8, fleet=[3,2,2,1];
+const hitMessages=[
+"Влучання! ❤️ Ти завжди влучаєш просто в моє серце.",
+"Є контакт! Я б зараз обміняла весь цей флот на одні твої обійми.",
+"Влучив! Нагадування: ти — моя улюблена пригода.",
+"Пряме влучання! Мені подобається, що навіть у грі ми знову опиняємося разом.",
+"Є! Один маленький секрет: я досі усміхаюся, коли бачу твоє повідомлення.",
+"Влучання! За це тобі належить один довгий поцілунок при зустрічі.",
+"Чудовий постріл! Хочу ще багато подорожей і безглуздих пригод із тобою.",
+"Влучив у ціль! Ти мій улюблений капітан — навіть якщо іноді трохи зануда."
+];
+const missMessages=[
+"Мимо! Але нічого — у нашій історії головне не влучити, а триматися одного курсу. 😉",
+"Хвиля збила приціл! Спробуй іншу клітинку.",
+"Поки що порожньо. Зате в тебе є ще багато шансів на сюрприз. ❤️",
+"Не влучив! Уяви, що це була розминка перед наступним побаченням."
+];
+const sunkMessages=[
+"Корабель потоплено! ⚓ Твій бонус: я подумки вже обіймаю тебе.",
+"Є! Цілий корабель знайдено. Сюрприз: наступну нашу пригоду обираємо разом.",
+"Потопив! Ти заслужив особливе побачення — дату й місце оберемо удвох.",
+"Корабель пішов на дно! А моє кохання до тебе — ні. ❤️"
+];
+let cells=[],ships=[],shots=0,hits=0,finished=false,usedHits=[];
+const board=document.getElementById('board');
+function idx(x,y){return y*W+x}
+function neighbors(x,y){let a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let nx=x+dx,ny=y+dy;if(nx>=0&&nx<W&&ny>=0&&ny<H)a.push(idx(nx,ny))}return a}
+function placeFleet(){
+ cells=Array.from({length:64},()=>({ship:-1,shot:false}));
+ ships=fleet.map((len,id)=>({len,hits:0,cells:[]}));
+ fleet.forEach((len,id)=>{
+  let placed=false,tries=0;
+  while(!placed&&tries++<5000){
+   const horizontal=Math.random()<.5,x=Math.floor(Math.random()*(horizontal?W-len+1:W)),y=Math.floor(Math.random()*(horizontal?H:H-len+1));
+   const positions=Array.from({length:len},(_,k)=>idx(x+(horizontal?k:0),y+(horizontal?0:k)));
+   if(positions.some(p=>cells[p].ship!==-1))continue;
+   positions.forEach(p=>{cells[p].ship=id;ships[id].cells.push(p)});placed=true;
+  }
+ });
+}
+function render(){
+ board.innerHTML='';
+ cells.forEach((c,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='cell';
+  if(c.shot){b.disabled=true;if(c.ship>=0){b.classList.add(ships[c.ship].hits===ships[c.ship].len?'sunk':'hit');b.textContent=ships[c.ship].hits===ships[c.ship].len?'✦':'🚢'}else{b.classList.add('miss');b.textContent='○'}}
+  else b.textContent='';
+  b.disabled=b.disabled||finished;b.setAttribute('aria-label',`Клітинка ${i+1}`);
+  b.addEventListener('click',()=>fire(i));board.appendChild(b);
+ });
+}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function fire(i){
+ if(finished||cells[i].shot)return;
+ cells[i].shot=true;shots++;
+ const c=cells[i];
+ if(c.ship>=0){
+  hits++;const ship=ships[c.ship];ship.hits++;
+  const allSunk=ship.hits===ship.len;
+  document.getElementById('sideTitle').textContent=allSunk?'Корабель потоплено! ✨':'Влучання! 🚢';
+  document.getElementById('message').textContent=allSunk?pick(sunkMessages):pick(hitMessages);
+  document.getElementById('tip').textContent=allSunk?`Ти потопив корабель на ${ship.len} клітин${ship.len===1?'ку':'ки'}!`:'Продовжуй пошуки — поруч можуть бути інші частини флоту.';
+ }else{
+  document.getElementById('sideTitle').textContent='Цього разу — повз';
+  document.getElementById('message').textContent=pick(missMessages);
+  document.getElementById('tip').textContent='Море приховує ще багато таємниць. Спробуй іншу клітинку.';
+ }
+ update();render();
+ if(hits===8)win();
+}
+function update(){
+ document.getElementById('hits').textContent=`Влучання: ${hits} / 8`;
+ document.getElementById('shots').textContent=`Постріли: ${shots}`;
+ document.getElementById('ships').textContent=`Кораблі: ${ships.filter(s=>s.hits===s.len).length} / 4`;
+}
+function win(){
+ finished=true;render();
+ document.getElementById('sideTitle').textContent='Головний скарб знайдено! 💎';
+ document.getElementById('message').textContent='Ти знайшов увесь флот і всі сюрпризи. Але найцінніше, що я хочу берегти, — це наші спільні моменти.';
+ document.getElementById('tip').textContent='Місія виконана, капітане!';
+ const e=document.getElementById('end');e.innerHTML='<strong>Ти знайшов мій головний скарб — нас двох! ❤️</strong><br>Нехай попереду буде ще безліч морів, міст і пригод, які ми відкриємо разом.<br><br>Нагорода: одне велике обіймання при зустрічі. ♡';e.classList.add('show');
+}
+function start(){
+ shots=0;hits=0;finished=false;placeFleet();
+ document.getElementById('end').classList.remove('show');
+ document.getElementById('sideTitle').textContent='Капітане, обирай ціль!';
+ document.getElementById('message').textContent='На полі заховано 4 кораблі. У кожному влучанні — маленький сюрприз від мене. Знайди всі кораблі, щоб дістатися до скарбу. ❤️';
+ document.getElementById('tip').textContent='Флот: один корабель на 3 клітинки, два на 2 та один на 1.';
+ update();render();
+}
+document.getElementById('restart').addEventListener('click',start);
+start();
+</script></body></html>
