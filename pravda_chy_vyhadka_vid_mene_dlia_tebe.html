@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Правда чи вигадка? — Ми з тобою</title>
+<style>
+:root{--ink:#422d37;--muted:#876d78;--rose:#b96f83;--rose-dark:#98576d;--cream:#fffaf8;--line:#f0dfe3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;background:radial-gradient(circle at 10% 10%,#f7e4e9 0,transparent 30%),radial-gradient(circle at 90% 85%,#f0dce3 0,transparent 28%),linear-gradient(135deg,#fffaf7,#f8eef1);font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+body:before,body:after{content:"♡";position:fixed;pointer-events:none;color:#d8a7b5;opacity:.2;font-size:150px}
+body:before{top:1%;left:3%;transform:rotate(-18deg)}body:after{right:3%;bottom:0;transform:rotate(15deg)}
+.wrap{width:min(740px,100%);position:relative;z-index:1}
+.card{background:rgba(255,252,250,.94);border:1px solid #f0dce1;border-radius:28px;padding:clamp(22px,5vw,44px);box-shadow:0 22px 70px #8f5a6a18}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#fff8f7;white-space:nowrap}
+h1{font-size:clamp(36px,7vw,57px);line-height:1.02;text-align:center;margin:25px 0 10px;font-weight:normal}
+.subtitle{text-align:center;color:var(--muted);font-size:17px;line-height:1.65;margin:0 auto 25px;max-width:520px}
+.ornament{text-align:center;color:var(--rose);font-size:27px;letter-spacing:9px;margin:18px 0}
+.intro{text-align:center;display:grid;gap:17px}
+.intro p{font-size:18px;line-height:1.7;color:#705663;margin:0}
+.primary,.choice{border:0;border-radius:16px;padding:16px 22px;font-size:16px;cursor:pointer;transition:.2s;font-family:Arial,sans-serif}
+.primary{background:linear-gradient(135deg,#bd788b,#98576d);color:white;box-shadow:0 8px 20px #a65d7425}
+.primary:hover,.choice:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.progressrow{display:flex;justify-content:space-between;align-items:center;font:13px Arial,sans-serif;color:var(--muted);margin:25px 0 10px}
+.track{height:7px;background:#f3e4e7;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#d99aaa,#a85d75);transition:width .35s}
+.kicker{text-align:center;color:var(--rose);font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
+.question{font-size:clamp(24px,4.6vw,34px);line-height:1.35;text-align:center;margin:0 auto 28px;max-width:590px;font-weight:normal}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{background:#fff1f3;border:1px solid #efd9df;color:var(--ink);font-size:17px;padding:19px}
+.choice:nth-child(2){background:#f6eff1}
+.choice:disabled{cursor:default;opacity:.7;transform:none}
+.feedback{display:none;margin-top:22px;padding:18px 20px;border-radius:18px;background:#fbf0f2;border:1px solid var(--line);line-height:1.65;font-size:16px}
+.feedback.show{display:block;animation:fade .3s}
+.feedback strong{color:var(--rose-dark)}
+.actions{display:flex;justify-content:center;margin-top:20px}
+.final{text-align:center}
+.score{font-size:54px;color:var(--rose);margin:12px 0}
+.final p{font-size:18px;line-height:1.75;color:#705663}
+.small{font:12px Arial,sans-serif;color:#a48b94;text-align:center;margin-top:20px}
+.hidden{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.top{font-size:9px}h1{margin-top:22px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card" id="intro">
+  <div class="top"><span>Маленька гра для двох</span><span class="pill">♡ наша пара ♡</span></div>
+  <div class="ornament">♡　♡　♡</div>
+  <h1>Правда чи<br>вигадка?</h1>
+  <p class="subtitle">Про нас. Про наші характери, звички, пригоди й маленькі дива.</p>
+  <div class="intro">
+    <p>Два роки разом, різні країни, тисячі повідомлень і ціла купа історій. Деякі твердження — чиста правда, деякі — хитра вигадка.</p>
+    <p>Обирай відповідь. Після кожної відкриється пояснення. Подивимось, наскільки добре ти знаєш нашу команду з двох людей. ❤️</p>
+    <div><button class="primary" onclick="startGame()">Почати гру</button></div>
+  </div>
+  <div class="small">16 тверджень · трохи романтики · трохи підступу</div>
+</section>
+
+<section class="card hidden" id="game">
+  <div class="top"><span>Правда чи вигадка?</span><span class="pill" id="scoreTag">♡ 0 балів</span></div>
+  <div class="progressrow"><span id="count">Твердження 1 із 16</span><span id="percent">6%</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="kicker">Тільки чесно — не підглядай у пам’ять 😉</div>
+  <h2 class="question" id="question"></h2>
+  <div class="choices">
+    <button class="choice" id="trueBtn" onclick="answer(true)">♡ Правда</button>
+    <button class="choice" id="falseBtn" onclick="answer(false)">Вигадка ♡</button>
+  </div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions"><button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Далі →</button></div>
+</section>
+
+<section class="card hidden final" id="result">
+  <div class="ornament">♡　♡　♡</div>
+  <div class="kicker">Ти пройшов нашу маленьку перевірку</div>
+  <h1>Найкраща наша<br>історія — попереду</h1>
+  <div class="score" id="finalScore">0/16</div>
+  <p id="finalText"></p>
+  <p>Ми можемо бути в різних країнах, можемо цілий день просто лежати поруч або раптово вирушити кудись шастати. Мені подобається все це, бо я проживаю це з тобою.</p>
+  <p>Я дуже люблю придумувати для тебе подарунки й згадувати все хороше, що в нас було. Хочу й далі збирати з тобою такі моменти — один за одним. ❤️</p>
+  <button class="primary" onclick="restart()">Зіграти ще раз</button>
+  <div class="small">Для мого улюбленого хитруна ♡</div>
+</section>
+</main>
+<script>
+const original = [
+ {q:"Ми з тобою вже два роки разом, хоча через різні країни не можемо бачитися так часто, як нам хотілося б.",a:true,e:"Правда. Ми не завжди можемо бути поруч, але відстань не змінює того, як багато ти для мене значиш. ❤️"},
+ {q:"Ти закохався в мене першим, але перший крок зробила я.",a:true,e:"Правда! Ти закохався першим, а мені довелося взяти ініціативу у свої руки. Хтось же мав почати цю історію!"},
+ {q:"Ти змусив мене написати тобі. 😠",a:true,e:"Правда! І звичайно, я цього не забуду. 😠"},
+ {q:"Ти не раз показував мені свої детективні здібності.",a:true,e:"Правда. Усі нерозкриті справи ти вже встиг розкрити — ще навіть без доказів! Мені здається, поліції варто частіше радитися з тобою. 😏"},
+ {q:"У наших поїздках організацію краще довірити мені — з маршрутами, квитками й усіма деталями я впораюся краще за тебе.",a:false,e:"Вигадка! Наш головний організатор поїздок — ти. Якби не ти, я б, здається, загубилася ще на етапі планування. Добре, що в мене є ти!"},
+ {q:"Я в нас емоційніша, а ти іноді поводишся як справжній зануда.",a:true,e:"Правда. Я додаю емоцій, а ти — свого спокою й занудства. Хоч іноді мені дуже хочеться з тобою через це посперечатися. ❤️"},
+ {q:"Коли ми сваримося або ображаємося одне на одного, я частіше першою приходжу миритися.",a:false,e:"Вигадка. Частіше першим миритися приходиш ти. І я дуже ціную, що ти не даєш нам надовго залишатися в образі."},
+ {q:"У наших стосунках ти ревнуєш мене частіше, ніж я тебе.",a:false,e:"Вигадка! Насправді ревнивіша з нас я. Так, я це офіційно визнаю. 😏"},
+ {q:"Ти частіше смішиш мене, ніж я тебе.",a:true,e:"Правда! У тебе є особливий талант розсмішити мене навіть тоді, коли я зовсім не планувала сміятися."},
+ {q:"Наш ідеальний день обов’язково має бути насичений планами, поїздками й активностями.",a:false,e:"Вигадка. Іноді я хочу просто лежати з тобою цілий день і нікуди не поспішати, а іноді — разом шастати невідомо де й відкривати щось нове. Мені подобаються обидва наші режими."},
+ {q:"Ми з тобою можемо однаково добре провести час і в режимі «нічого не робимо», і в режимі «ходімо кудись негайно».",a:true,e:"Правда! З тобою мені однаково добре і під ковдрою цілий день, і десь у пригодах. Головне — щоб ми були разом."},
+ {q:"Якби ми не почали зустрічатися, 22 липня ми б із тобою розійшлися.",a:false,e:"Вигадка! Я тебе вже тоді обрала — просто чекала, поки ти дозрієш і сам усе зрозумієш. Так що не думай, ніби я не знала, чого хочу. 😉"},
+ {q:"Я часто готую для тебе подарунки, згадуючи все хороше, що ми пережили разом.",a:true,e:"Правда. Мені подобається вкладати в твої подарунки наші спогади, маленькі деталі й моменти, які я бережу. Хочу, щоб ти відчував, скільки всього хорошого в нас є."},
+ {q:"Саме ти частіше помічаєш і запам’ятовуєш наші милі моменти, щоб потім перетворити їх на подарунки.",a:false,e:"Вигадка! Це моя маленька суперсила — помічати хороше, зберігати наші спогади й потім вкладати їх у подарунки для тебе."},
+ {q:"Навіть коли ми в різних країнах і далеко одне від одного, ми все одно залишаємося командою.",a:true,e:"Правда. Так, відстань буває непростою, але для мене ми все одно одна команда. І я дуже хочу, щоб попереду в нас було більше днів поруч."},
+ {q:"Наші стосунки такі прості, бо ми з тобою однакові: думаємо однаково, реагуємо однаково й ніколи не сперечаємося.",a:false,e:"Вигадка! Ми з тобою різні: я емоційна й трохи ревнива, ти — мій зануда, миротворець і головний організатор. Але, здається, саме тому ми так добре доповнюємо одне одного."}
+];
+let questions=[],index=0,score=0,locked=false;
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(){questions=shuffle(original);index=0;score=0;document.getElementById('intro').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){locked=false;const q=questions[index];document.getElementById('count').textContent=`Твердження ${index+1} із ${questions.length}`;document.getElementById('percent').textContent=`${Math.round((index+1)/questions.length*100)}%`;document.getElementById('fill').style.width=`${index/questions.length*100}%`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').className='feedback';document.getElementById('feedback').textContent='';document.getElementById('nextBtn').classList.add('hidden');document.getElementById('trueBtn').disabled=false;document.getElementById('falseBtn').disabled=false;updateScore()}
+function updateScore(){document.getElementById('scoreTag').textContent=`♡ ${score} ${score===1?'бал':score>=2&&score<=4?'бали':'балів'}`}
+function answer(value){if(locked)return;locked=true;const q=questions[index],correct=value===q.a;if(correct)score++;document.getElementById('trueBtn').disabled=true;document.getElementById('falseBtn').disabled=true;const f=document.getElementById('feedback');f.innerHTML=`<strong>${correct?'Влучив! ❤️':'Не цього разу! ♡'}</strong><br>${q.e}`;f.classList.add('show');document.getElementById('nextBtn').textContent=index===questions.length-1?'Побачити результат':'Наступне твердження →';document.getElementById('nextBtn').classList.remove('hidden');updateScore()}
+function nextQuestion(){index++;if(index<questions.length){render();return}document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('finalScore').textContent=`${score}/16`;let t=score>=14?'Ого! Ти чудово знаєш нашу пару. Хоча підозрюю, що деякі відповіді ти просто відчув серцем.':score>=10?'Дуже непогано! Дещо ми ще можемо обговорити під час наступної зустрічі — бажано в обіймах.':score>=6?'Є кілька моментів, які варто освіжити в пам’яті. Пропоную зробити це за спільною прогулянкою або під ковдрою.':'Схоже, нам потрібен вечір спогадів! Я із задоволенням усе розповім — але тільки якщо ти будеш поруч.';document.getElementById('finalText').textContent=t}
+function restart(){document.getElementById('result').classList.add('hidden');startGame()}
+</script>
+</body>
+</html>
