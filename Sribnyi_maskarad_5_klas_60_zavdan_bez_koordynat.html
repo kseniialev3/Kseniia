@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Геометричний маскарад — майстерня масок</title>
+<style>
+:root{--bg:#111321;--panel:#202638;--line:#414a63;--text:#f7f5fc;--muted:#bac2d7;--lav:#d8c5f2;--mint:#a9e4d4;--gold:#f1d58f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#51416f,#202747 52%,#101a2d);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #e2cfff;outline-offset:2px}header{max-width:1500px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px}h1{font:clamp(27px,4vw,44px)/1.1 Georgia,serif;margin:0;color:#f1eafa}header p{margin:7px 0 0;color:var(--muted)}.progress{min-width:220px}.progressline{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar{height:8px;background:#424961;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9dd9d1,#dfc8f4);transition:width .25s}.layout{max-width:1500px;margin:auto;padding:0 20px 24px;display:grid;grid-template-columns:minmax(275px,340px) minmax(420px,1fr) minmax(230px,270px);gap:14px;align-items:start}.panel{background:#202638ed;border:1px solid #647394;border-radius:17px;overflow:hidden;box-shadow:0 14px 32px #07091255}.pad{padding:18px}.kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#d4c0ef;font-weight:750}.panel h2{font:23px Georgia,serif;margin:5px 0 12px}.levels{display:grid;gap:9px}.level{padding:13px;border:1px solid #58617a;background:#2c3349;border-radius:11px;text-align:left}.level:hover{border-color:#d7c4f1;background:#3b4058}.level strong{display:block;font-size:15px}.level small{display:block;color:var(--muted);margin-top:3px}.level .stars{color:var(--gold);letter-spacing:2px}.stages{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0}.stage{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;background:#343b51;border:1px solid #515a72;color:#b9c1d4;font-size:11px}.stage.done{background:#31534f;color:#baf0df;border-color:#65988c}.stage.now{border-color:#e1c9fa;background:#57486f;color:white}.question{font-size:16px;line-height:1.6;margin:13px 0}.opts{display:grid;gap:8px}.opt{padding:10px 12px;border:1px solid #59627b;border-radius:9px;text-align:left;background:#30374d;font-size:14px}.opt:hover{background:#414760}.opt.correct{border-color:#7bc7aa;background:#2e514b}.opt.wrong{border-color:#e49a9e;background:#583b49}.hint{margin-top:11px;color:#e9d59f;font-size:13px}.feedback{min-height:42px;margin-top:12px;color:#f1c1c6;font-size:13px}.feedback.good{color:var(--mint)}.btn{border:1px solid #626b83;border-radius:9px;background:#343c52;padding:9px 12px;font-weight:650;font-size:13px}.primary{background:linear-gradient(135deg,#e2d2f4,#b9c9ed);color:#26243b;border:0}.primary:disabled{opacity:.45;cursor:not-allowed}.reward{border-top:1px solid var(--line);padding:13px 18px;color:#d5d8e9;font-size:12px}.reward b{display:block;color:white;font-size:14px}.studiohead{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}.studiohead h2{font:21px Georgia,serif;margin:0}.canvaswrap{background:#131827}.canvaswrap canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}.toolbar,.stylerow{padding:11px 13px;border-top:1px solid var(--line);display:flex;gap:7px;align-items:center;flex-wrap:wrap}.toolbar label{font-size:12px;color:var(--muted)}input[type=range]{width:90px;accent-color:#d8c5f2}.pill{background:#30384d;border:1px solid #58617a;border-radius:8px;padding:7px 9px;font-size:12px}.pill[aria-pressed=true]{border-color:#d9c3f4;color:#f1e5ff;background:#514467}.swatches{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.swatches span{font-size:11px;color:var(--muted);min-width:90px}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid #788098}.swatch.active{outline:2px solid white;outline-offset:2px}.namebar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.namebar input{flex:1;min-width:100px;background:#171e2e;color:white;border:1px solid #59627b;border-radius:8px;padding:9px}.inventory{padding:15px}.inventory h2{margin:0 0 4px}.inventory p{font-size:12px;color:var(--muted);margin:0}.pack{border:1px solid #4e5870;background:#2a3247;border-radius:10px;padding:10px;margin-top:10px}.pack.locked{opacity:.52}.packhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700}.packhead small{font-weight:400;color:var(--muted)}.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.piece{border:1px solid #5a647e;border-radius:8px;background:#394158;padding:4px 2px;display:grid;justify-items:center;font-size:10px}.piece:disabled{cursor:not-allowed;opacity:.35}.piece canvas{width:48px;height:42px}.piece:hover:not(:disabled){border-color:#e3cdfa}.note{padding:0 14px 12px;color:var(--mint);font-size:12px;min-height:25px}.bottom{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 24px}.hidden{display:none!important}.complete{padding:15px;border:1px solid #65988c;background:#294943;border-radius:11px}.complete h3{margin:0 0 7px}.complete p{font-size:13px}.small{font-size:11px;color:var(--muted)}@media(max-width:1100px){.layout{grid-template-columns:minmax(270px,330px) minmax(380px,1fr)}.inventory{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.inventory h2,.inventory>p{grid-column:1/-1}.pack{margin:0}}@media(max-width:720px){header{padding:17px 13px;display:block}.progress{margin-top:15px}.layout{display:flex;flex-direction:column;padding:0 9px 18px}.panel{width:100%}.studio{order:0}.quiz{order:1}.inventory{order:2;display:block}.pack{margin-top:9px}.pad{padding:15px}.question{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div><h1>Геометричний маскарад</h1><p>Виконуй математичні місії, відкривай прикраси й створи власну маску!</p></div><div class="progress"><div class="progressline"><span id="progressText">Обери рівень</span><b id="percent">0%</b></div><div class="bar"><span id="bar"></span></div></div></header>
+<main class="layout">
+<section class="panel quiz"><div class="pad">
+<div id="levelChoice"><div class="kicker">Твоя математична пригода</div><h2>Обери рівень складності</h2><p class="small" style="margin-bottom:13px">На кожному рівні — 20 завдань (усього 60). За правильні відповіді відкриватимуться нові прикраси для маски. Можна почати з будь-якого рівня.</p><div class="levels">
+<button class="level" data-level="0"><strong>🌱 Рівень 1 — Початківець</strong><small>20 завдань: прості обчислення, фігури та одиниці вимірювання.</small><span class="stars">★☆☆</span></button>
+<button class="level" data-level="1"><strong>🌟 Рівень 2 — Дослідник</strong><small>20 завдань: задачі у 2–3 дії, величини й симетрія.</small><span class="stars">★★☆</span></button>
+<button class="level" data-level="2"><strong>💎 Рівень 3 — Майстер геометрії</strong><small>20 завдань: складені задачі, логіка та властивості фігур.</small><span class="stars">★★★</span></button>
+</div></div>
+<div id="quizArea" class="hidden"><div class="kicker" id="levelName"></div><div class="stages" id="stages"></div><div id="questionArea"></div><div id="feedback" class="feedback" aria-live="polite"></div><button id="next" class="btn primary" disabled>Наступне завдання →</button><button id="changeLevel" class="btn" style="margin-left:6px">Змінити рівень</button></div>
+<div id="finished" class="hidden complete"><h3>🎉 Рівень пройдено!</h3><p id="finishText"></p><button class="btn primary" id="again">Обрати інший рівень</button></div>
+</div><div class="reward" id="reward"><b>Твоя мета</b>Розв’яжи завдання, обери форму маски та прикрась її яскравими коштовними кольорами срібного маскараду.</div></section>
+<section class="panel studio"><div class="studiohead"><h2>Моя маска</h2><button class="btn" id="reset">Очистити маску</button></div><div class="toolbar shapechooser"><b class="small">Форма маски:</b>
+<button class="pill shapechoice" data-shape="classic" aria-pressed="true">Класична</button>
+<button class="pill shapechoice" data-shape="butterfly" aria-pressed="false">Метелик</button>
+<button class="pill shapechoice" data-shape="cat" aria-pressed="false">Котик</button>
+<button class="pill shapechoice" data-shape="venetian" aria-pressed="false">Венеційська</button>
+</div><div class="canvaswrap"><canvas id="board" width="900" height="620" aria-label="Полотно для створення маски"></canvas></div>
+<div class="toolbar"><span class="small" id="selectedLabel">Обери відкриту прикрасу</span><button class="btn" id="copy">Копія</button><button class="btn" id="remove">Видалити</button><label>Розмір <input type="range" id="scale" min="40" max="220" value="100"></label><label>Поворот <input type="range" id="angle" min="-180" max="180" value="0"></label><button class="pill" id="mirror" aria-pressed="false">Дзеркальна копія</button></div>
+<div class="stylerow"><div class="swatches" id="baseColors"><span>Колір маски</span></div><div class="swatches" id="jewelColors"><span>Колір прикрас</span></div></div>
+<div class="namebar"><input id="author" maxlength="50" placeholder="Ім’я автора та назва маски"><button class="btn primary" id="export">Зберегти PNG</button></div><div class="note" id="studioNote" aria-live="polite"></div></section>
+<aside class="panel inventory"><h2>Скарбничка прикрас</h2><p>Срібло, сапфіри, аметисти й бірюза! Після правильних відповідей відкривай прикраси та перетягуй їх на обрану маску.</p><div id="packs"></div></aside>
+</main><p class="bottom">Порада: розміщуй прикраси симетрично, експериментуй із кольорами та не забувай зберегти свою маску у форматі PNG.</p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const banks=[
+[
+['Периметр квадрата зі стороною 4 см дорівнює…',['8 см','12 см','16 см','20 см'],2,'Периметр квадрата — це сума чотирьох однакових сторін.','4 · 4 = 16 см.'],
+['Знайди периметр прямокутника зі сторонами 5 см і 3 см.',['8 см','15 см','16 см','18 см'],2,'Додай довжини всіх чотирьох сторін.','5 + 3 + 5 + 3 = 16 см.'],
+['Площа прямокутника зі сторонами 6 см і 2 см дорівнює…',['8 см²','12 см²','16 см²','24 см²'],1,'Площа прямокутника — добуток довжини на ширину.','6 · 2 = 12 см².'],
+['Яка фігура має 4 рівні сторони й 4 прямі кути?',['Прямокутник','Трикутник','Квадрат','П’ятикутник'],2,'Згадай властивості квадрата.','Квадрат має чотири рівні сторони та чотири прямі кути.'],
+['Скільки сторін має шестикутник?',['5','6','7','8'],1,'Префікс «шість» підказує відповідь.','Шестикутник має 6 сторін.'],
+['Скільки сантиметрів у 1 метрі?',['10','100','1000','50'],1,'Згадай співвідношення метрів і сантиметрів.','1 м = 100 см.'],
+['Периметр трикутника зі сторонами 3 см, 4 см і 5 см дорівнює…',['7 см','9 см','12 см','15 см'],2,'Периметр — сума довжин усіх сторін.','3 + 4 + 5 = 12 см.'],
+['Яка фігура має рівно одну пару паралельних сторін (у звичайному шкільному означенні)?',['Квадрат','Трапеція','Ромб','Трикутник'],1,'Подумай про чотирикутник із однією парою паралельних сторін.','Це трапеція.'],
+['Площа квадрата зі стороною 3 см дорівнює…',['6 см²','9 см²','12 см²','18 см²'],1,'Площа квадрата — сторона помножена сама на себе.','3 · 3 = 9 см².'],
+['Яка одиниця найкраще підходить для вимірювання довжини олівця?',['Кілометр','Метр','Сантиметр','Літр'],2,'Олівець — невеликий предмет.','Довжину олівця зручно вимірювати в сантиметрах.'],
+['Скільки осей симетрії має квадрат?',['1','2','3','4'],3,'У квадрата є вертикальна, горизонтальна та дві діагональні осі.','Квадрат має 4 осі симетрії.'],
+['Яка з фігур не має кутів?',['Коло','Квадрат','Трикутник','Прямокутник'],0,'У цієї фігури немає вершин.','Коло не має кутів і вершин.'],
+['Периметр прямокутника: довжина 7 см, ширина 2 см.',['9 см','14 см','18 см','20 см'],2,'Подвої суму довжини та ширини.','(7 + 2) · 2 = 18 см.'],
+['Скільки міліметрів у 1 сантиметрі?',['2','5','10','100'],2,'Один сантиметр поділено на десять рівних частин.','1 см = 10 мм.'],
+['Яка фігура має три сторони?',['Чотирикутник','Трикутник','П’ятикутник','Шестикутник'],1,'Назва фігури містить число три.','Трикутник має три сторони.']
+],
+[
+['Периметр квадрата дорівнює 36 см. Яка довжина однієї сторони?',['6 см','8 см','9 см','12 см'],2,'Поділи периметр на 4.','36 : 4 = 9 см.'],
+['Прямокутник має довжину 8 см і ширину 5 см. Знайди його площу.',['13 см²','26 см²','40 см²','80 см²'],2,'Площа = довжина · ширина.','8 · 5 = 40 см².'],
+['Площа квадрата дорівнює 49 см². Яка його сторона?',['6 см','7 см','8 см','9 см'],1,'Яке число при множенні саме на себе дає 49?','7 · 7 = 49, отже сторона 7 см.'],
+['Периметр прямокутника 30 см, одна сторона 9 см. Яка друга сторона?',['5 см','6 см','7 см','12 см'],1,'Половина периметра — сума двох сусідніх сторін.','30 : 2 − 9 = 6 см.'],
+['Скільки сантиметрів становлять 2 м 35 см?',['205 см','230 см','235 см','250 см'],2,'Перетвори метри в сантиметри, а потім додай.','2 м = 200 см; 200 + 35 = 235 см.'],
+['Площа прямокутника 54 см², ширина 6 см. Знайди довжину.',['7 см','8 см','9 см','10 см'],2,'Щоб знайти невідомий множник, добуток поділи на відомий множник.','54 : 6 = 9 см.'],
+['Яка фігура має 5 сторін?',['Чотирикутник','П’ятикутник','Шестикутник','Восьмикутник'],1,'Префікс «п’яти» підказує кількість сторін.','П’ятикутник має 5 сторін.'],
+['Скільки осей симетрії має прямокутник, який не є квадратом?',['1','2','3','4'],1,'Проведи лінії через середини протилежних сторін.','Такий прямокутник має 2 осі симетрії.'],
+['Периметр трикутника зі сторонами 8 см, 7 см і 6 см.',['19 см','20 см','21 см','22 см'],0,'Додай три сторони.','8 + 7 + 6 = 21 см.','Увага: перевір суму!'],
+['Площа прямокутника 7 см × 4 см. На скільки см² вона більша за площу квадрата зі стороною 4 см?',['8 см²','12 см²','16 см²','20 см²'],1,'Знайди обидві площі та відніми меншу від більшої.','7 · 4 − 4 · 4 = 28 − 16 = 12 см².'],
+['Перетвори 3 дм у сантиметри.',['3 см','30 см','300 см','13 см'],1,'1 дм = 10 см.','3 · 10 = 30 см.'],
+['На скільки градусів повернеться фігура після чверті повного оберту?',['45°','90°','180°','360°'],1,'Повний оберт — 360°. Чверть — це поділити на 4.','360° : 4 = 90°.'],
+['Периметр квадрата 52 см. Знайди його площу.',['13 см²','26 см²','144 см²','169 см²'],3,'Спочатку знайди сторону, потім помнож її саму на себе.','52 : 4 = 13 см; 13 · 13 = 169 см².'],
+['Довжина прямокутника 12 см, ширина на 5 см менша. Знайди периметр.',['19 см','24 см','38 см','42 см'],2,'Спочатку знайди ширину, а потім периметр.','Ширина 12 − 5 = 7 см; P = (12 + 7) · 2 = 38 см.'],
+['Яка фігура має 6 сторін і 6 вершин?',['П’ятикутник','Шестикутник','Семикутник','Восьмикутник'],1,'Кількість сторін дорівнює кількості вершин у многокутника.','Шестикутник має 6 сторін і 6 вершин.']
+],
+[
+['Периметр прямокутника 48 см. Довжина 15 см. Знайди площу.',['90 см²','105 см²','135 см²','150 см²'],2,'Половина периметра — сума довжини й ширини.','Ширина = 24 − 15 = 9 см; S = 15 · 9 = 135 см².'],
+['Площа квадрата 121 см². Знайди його периметр.',['22 см','40 см','44 см','48 см'],2,'Знайди сторону квадрата, а потім помнож на 4.','Сторона 11 см; P = 11 · 4 = 44 см.'],
+['Прямокутник має периметр 34 см. Його ширина 6 см. Яка площа?',['60 см²','66 см²','72 см²','78 см²'],1,'Половина периметра дорівнює 17 см. Знайди довжину.','Довжина 17 − 6 = 11 см; S = 11 · 6 = 66 см².'],
+['Квадрат і прямокутник мають однакові периметри — 24 см. Сторони прямокутника 8 см і 4 см. Яка фігура має більшу площу?',['Квадрат','Прямокутник','Площі однакові','Неможливо визначити'],0,'Знайди сторону квадрата: 24 : 4. Порівняй площі.','Квадрат: 6 · 6 = 36 см²; прямокутник: 8 · 4 = 32 см².'],
+['Довжину прямокутника збільшили вдвічі, а ширину не змінили. Як змінилася площа?',['Не змінилася','Збільшилася вдвічі','Збільшилася втричі','Зменшилася вдвічі'],1,'Площа — добуток двох вимірів.','Якщо один множник збільшити вдвічі, добуток теж збільшиться вдвічі.'],
+['Периметр трикутника 42 см. Дві його сторони — 13 см і 15 см. Знайди третю сторону.',['12 см','13 см','14 см','15 см'],2,'Від периметра відніми відомі сторони.','42 − 13 − 15 = 14 см.'],
+['Площа прямокутника 96 см². Довжина 12 см. Який периметр?',['32 см','36 см','40 см','44 см'],2,'Знайди ширину діленням, тоді обчисли периметр.','Ширина 96 : 12 = 8 см; P = (12 + 8) · 2 = 40 см.'],
+['Квадрат зі стороною 8 см розрізали на 4 однакові квадрати. Яка сторона кожного малого квадрата?',['2 см','4 см','6 см','8 см'],1,'Уяви розрізи посередині кожної сторони: утвориться сітка 2 × 2.','8 : 2 = 4 см.'],
+['Яка з фігур має рівно 2 осі симетрії?',['Квадрат','Прямокутник, який не є квадратом','Рівносторонній трикутник','Коло'],1,'У прямокутника осі проходять через середини протилежних сторін.','Несquareний прямокутник має 2 осі симетрії.'],
+['Стрічку завдовжки 2 м 40 см розрізали на 6 однакових частин. Яка довжина однієї частини?',['30 см','35 см','40 см','45 см'],2,'Перетвори все в сантиметри, потім поділи на 6.','240 : 6 = 40 см.'],
+['Площа прямокутника 72 см². Його сторони — цілі числа сантиметрів. Яка пара НЕ може бути його сторонами?',['8 см і 9 см','6 см і 12 см','4 см і 18 см','5 см і 14 см'],3,'Перевір добуток кожної пари.','5 · 14 = 70, а не 72.'],
+['Фігура має 4 сторони, усі рівні, але кути не обов’язково прямі. Як вона може називатися?',['Ромб','Трапеція','Прямокутник','Паралелограм із різними сторонами'],0,'Згадай чотирикутник з усіма рівними сторонами.','Це ромб. Квадрат є окремим випадком ромба.'],
+['Площа прямокутної підлоги 5 м × 4 м. Її вкривають квадратними плитками 1 м². Скільки потрібно плиток?',['9','16','20','25'],2,'Кількість плиток дорівнює площі підлоги в квадратних метрах.','5 · 4 = 20 м², отже потрібно 20 плиток.'],
+['Метелика намальовано так, що його ліва і права половини однакові. Де потрібно провести вісь симетрії?',['Вертикально через тулуб метелика','Горизонтально через крила','По діагоналі через одне крило','Уздовж нижнього краю крил'],0,'Уяви, що складаєш малюнок навпіл: одна половина має накрити іншу.','Вісь симетрії проходить вертикально через тулуб метелика.'],
+['Прямокутник має сторони 10 см і 6 см. Його периметр дорівнює периметру квадрата. Яка площа цього квадрата?',['48 см²','64 см²','Both 64 cm²','100 см²'],1,'Знайди периметр прямокутника, потім сторону квадрата.','P = 32 см; сторона квадрата 8 см; площа 64 см².']
+]
+];
+// Корекція формулювань/відповідей у складному рівні:
+banks[1][8]=['Периметр трикутника зі сторонами 8 см, 7 см і 6 см.',['19 см','20 см','21 см','22 см'],2,'Додай довжини трьох сторін.','8 + 7 + 6 = 21 см.'];
+banks[2][14]=['Прямокутник має сторони 10 см і 6 см. Його периметр дорівнює периметру квадрата. Яка площа цього квадрата?',['48 см²','64 см²','80 см²','100 см²'],1,'Знайди периметр прямокутника, потім сторону квадрата.','P = 32 см; сторона квадрата 8 см; площа 64 см².'];
+// У кожному з трьох рівнів — 10 завдань: разом 30.
+const selectedQuestions = [[0,1,2,3,4,5,6,10,12,13],[0,1,2,3,4,5,7,9,10,11],[0,1,2,3,4,5,6,8,9,13]];
+for(let i=0;i<3;i++) banks[i] = selectedQuestions[i].map(n=>banks[i][n]);
+const extraQuestions = [
+[
+['Сторона квадрата 6 см. Який його периметр?',['12 см','18 см','24 см','36 см'],2,'Периметр квадрата — це чотири однакові сторони.','6 · 4 = 24 см.'],
+['Знайди площу прямокутника зі сторонами 9 см і 3 см.',['12 см²','18 см²','27 см²','36 см²'],2,'Помнож довжину на ширину.','9 · 3 = 27 см².'],
+['Периметр трикутника зі сторонами 5 см, 5 см і 4 см.',['9 см','10 см','14 см','15 см'],2,'Додай довжини всіх трьох сторін.','5 + 5 + 4 = 14 см.'],
+['Скільки дециметрів у 1 метрі?',['2','5','10','100'],2,'У 1 м — 100 см, а в 1 дм — 10 см.','1 м = 10 дм.'],
+['Яка фігура має 8 сторін?',['Шестикутник','Семикутник','Восьмикутник','Дев’ятикутник'],2,'Назва фігури підказує кількість сторін.','Восьмикутник має 8 сторін.']
+],
+[
+['Периметр квадрата 64 см. Знайди його сторону.',['8 см','12 см','16 см','32 см'],2,'Поділи периметр на 4.','64 : 4 = 16 см.'],
+['Площа прямокутника 63 см², одна сторона 7 см. Знайди іншу сторону.',['7 см','8 см','9 см','10 см'],2,'Поділи площу на відому сторону.','63 : 7 = 9 см.'],
+['Периметр трикутника — 31 см. Дві сторони — 9 см і 11 см. Знайди третю.',['9 см','10 см','11 см','12 см'],2,'Від периметра відніми дві відомі сторони.','31 − 9 − 11 = 11 см. Вибери 11 см.'],
+['Скільки квадратних сантиметрів у 1 дм²?',['10','100','1000','10 000'],1,'1 дм = 10 см. Для площі множимо 10 на 10.','1 дм² = 100 см².'],
+['Прямокутник має сторони 9 см і 4 см. Яка його площа?',['13 см²','26 см²','36 см²','40 см²'],2,'Площа — добуток довжини та ширини.','9 · 4 = 36 см².']
+],
+[
+['Площа квадрата 144 см². Який його периметр?',['36 см','44 см','48 см','56 см'],2,'Знайди сторону квадрата, а потім помнож її на 4.','Сторона 12 см; периметр 12 · 4 = 48 см.'],
+['Периметр прямокутника 50 см, довжина 15 см. Знайди площу.',['100 см²','125 см²','150 см²','175 см²'],2,'Половина периметра — сума довжини й ширини.','Ширина 25 − 15 = 10 см; площа 15 · 10 = 150 см².'],
+['Квадрат зі стороною 9 см і прямокутник 12 см × 6 см: у якої фігури більша площа?',['У квадрата','У прямокутника','Однакова','Неможливо визначити'],0,'Порівняй 9 · 9 та 12 · 6.','81 см² > 72 см², отже більша площа квадрата.'],
+['Довжину прямокутника збільшили на 3 см: була 8 см, стала 11 см. Ширина 5 см. На скільки збільшилася площа?',['3 см²','10 см²','15 см²','33 см²'],2,'Порівняй нову площу зі старою.','11 · 5 − 8 · 5 = 55 − 40 = 15 см².'],
+['Периметр рівностороннього трикутника 27 см. Яка довжина його сторони?',['6 см','8 см','9 см','12 см'],2,'У рівностороннього трикутника три однакові сторони.','27 : 3 = 9 см.']
+]
+];
+
+for(let i=0;i<3;i++) banks[i].push(...extraQuestions[i]);
+const finalFive = [
+[
+['Сторона квадрата 8 см. Знайди площу.',['16 см²','32 см²','64 см²','80 см²'],2,'Площу квадрата знаходять множенням сторони самої на себе.','8 · 8 = 64 см².'],
+['Прямокутник має довжину 10 см і ширину 4 см. Який периметр?',['14 см','24 см','28 см','40 см'],2,'Додай довжину та ширину і помнож суму на 2.','(10 + 4) · 2 = 28 см.'],
+['Яка фігура має 4 прямі кути?',['Трикутник','Прямокутник','П’ятикутник','Коло'],1,'Згадай властивість прямокутника.','У прямокутника чотири прямі кути.'],
+['Скільки хвилин у 2 годинах?',['60','90','120','200'],2,'В одній годині 60 хвилин.','2 · 60 = 120 хвилин.'],
+['Яка фігура має 3 вершини?',['Квадрат','Трикутник','П’ятикутник','Шестикутник'],1,'Вершини — це точки, де зустрічаються сторони.','Трикутник має 3 вершини.']
+],
+[
+['Площа прямокутника 80 см², довжина 10 см. Знайди периметр.',['26 см','32 см','36 см','40 см'],2,'Знайди ширину діленням, потім периметр.','Ширина 80 : 10 = 8 см; P = (10 + 8) · 2 = 36 см.'],
+['Квадрат має периметр 72 см. На скільки його сторона більша за 15 см?',['2 см','3 см','4 см','5 см'],1,'Спочатку знайди сторону квадрата.','72 : 4 = 18 см; 18 − 15 = 3 см.'],
+['Скільки осей симетрії має рівносторонній трикутник?',['1','2','3','4'],2,'Кожна вісь проходить через вершину й середину протилежної сторони.','Рівносторонній трикутник має 3 осі симетрії.'],
+['Перетвори 450 см у метри й сантиметри.',['4 м 5 см','4 м 50 см','45 м','5 м 40 см'],1,'100 см = 1 м.','450 см = 4 м 50 см.'],
+['Площа квадрата 64 см². Який периметр?',['16 см','24 см','32 см','64 см'],2,'Знайди сторону квадрата, потім помнож на 4.','Сторона 8 см; P = 8 · 4 = 32 см.']
+],
+[
+['Прямокутник має периметр 64 см, а довжина втричі більша за ширину. Знайди ширину.',['6 см','8 см','12 см','16 см'],1,'Половина периметра — 32 см. Це 4 однакові частини ширини.','3w + w = 32; 4w = 32; w = 8 см.'],
+['Квадрат зі стороною 12 см і прямокутник 16 см × 8 см. На скільки відрізняються їхні площі?',['8 см²','16 см²','24 см²','32 см²'],1,'Знайди дві площі та обчисли різницю.','144 − 128 = 16 см².'],
+['Фігура має одну вісь симетрії. Яка з наведених може мати саме одну?',['Квадрат','Рівнобедрений трикутник','Коло','Прямокутник'],1,'У рівнобедреного трикутника вісь проходить від вершини до середини основи.','Рівнобедрений трикутник має одну вісь симетрії, якщо він не рівносторонній.'],
+['Площа прямокутника 120 см². Довжина 15 см. На скільки сантиметрів периметр більший за 40 см?',['0 см','2 см','4 см','6 см'],3,'Знайди ширину та периметр.','Ширина 8 см; P = 46 см; 46 − 40 = 6 см.'],
+['Довжина прямокутної рамки 18 см, ширина 12 см. Скільки сантиметрів стрічки потрібно, щоб обвести її по краю двічі?',['30 см','60 см','90 см','120 см'],3,'Знайди периметр і помнож на 2.','P = (18 + 12) · 2 = 60 см; двічі — 120 см.']
+]
+];
+for(let i=0;i<3;i++) banks[i].push(...finalFive[i]);
+
+const packs=[
+{name:'Перші геометричні форми',unlock:0,items:[['tri','Трикутник'],['square','Квадрат'],['rect','Прямокутник']]},
+{name:'Кольорові багатокутники',unlock:3,items:[['pent','П’ятикутник'],['hex','Шестикутник'],['diamond','Ромб']]},
+{name:'Кришталеві прикраси',unlock:6,items:[['circle','Коло'],['star','Зірка'],['kite','Дельтоїд']]},
+{name:'Симетричні візерунки',unlock:9,items:[['flower','Квітка'],['gem','Кристал'],['moon','Півмісяць']]},
+{name:'Фінальний блиск',unlock:12,items:[['crown','Корона'],['heart','Серце'],['burst','Сяйво']]}
+];
+let level=-1,index=0,answers=[],unlocked=0,placed=[],selected=null,base='#dce7f4',jewel='#315bd6',drag=null,maskShape='classic';
+const colors=['#eaf3ff','#c7d5e8','#9fb8d8','#f5d8ff','#d5b8ff','#b7f0f0','#ffe7a8','#f8c6df'];
+const jewelColors=['#1769ff','#00c7d9','#d52cff','#ff3d9a','#ffd447','#7c3cff','#f4f7ff','#173a79'];
+function drawShape(ctx,type,x,y,w,h,color,stroke='#48516a'){
+ctx.save();ctx.translate(x,y);ctx.fillStyle=color;ctx.strokeStyle=stroke;ctx.lineWidth=3;
+ctx.beginPath();
+if(type==='circle'){ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2)}
+else if(type==='tri'){ctx.moveTo(0,-h/2);ctx.lineTo(w/2,h/2);ctx.lineTo(-w/2,h/2);ctx.closePath()}
+else if(type==='square'){ctx.rect(-w/2,-h/2,w,h)}
+else if(type==='rect'){ctx.rect(-w/2,-h/2,w,h)}
+else if(type==='pent'||type==='hex'||type==='gem'||type==='diamond'||type==='kite'||type==='burst'){let n=type==='pent'?5:type==='hex'?6:type==='burst'?10:4;for(let i=0;i<n;i++){let a=-Math.PI/2+i*2*Math.PI/n,r=(type==='burst'&&i%2)?Math.min(w,h)*.25:1;let px=Math.cos(a)*w/2*r,py=Math.sin(a)*h/2*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath()}
+else if(type==='star'){for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?.23:1;let px=Math.cos(a)*w/2*r,py=Math.sin(a)*h/2*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath()}
+else if(type==='flower'){for(let i=0;i<6;i++){ctx.moveTo(0,0);ctx.ellipse(Math.cos(i*Math.PI/3)*w*.23,Math.sin(i*Math.PI/3)*h*.23,w*.18,h*.28,i*Math.PI/3,0,Math.PI*2)}}
+else if(type==='moon'){ctx.arc(0,0,Math.min(w,h)/2,-Math.PI/2,Math.PI/2);ctx.quadraticCurveTo(-w*.1,h*.5,0,-h/2)}
+else if(type==='heart'){ctx.moveTo(0,h*.42);ctx.bezierCurveTo(-w*.8,-h*.05,-w*.35,-h*.65,0,-h*.28);ctx.bezierCurveTo(w*.35,-h*.65,w*.8,-h*.05,0,h*.42)}
+else if(type==='crown'){ctx.moveTo(-w/2,h/2);ctx.lineTo(-w*.42,-h*.3);ctx.lineTo(-w*.12,h*.05);ctx.lineTo(0,-h/2);ctx.lineTo(w*.15,h*.05);ctx.lineTo(w*.43,-h*.3);ctx.lineTo(w/2,h/2);ctx.closePath()}
+else{ctx.rect(-w/2,-h/2,w,h)}
+ctx.fill();ctx.stroke();ctx.restore()
+}
+const board=$('board'),ctx=board.getContext('2d');
+function drawMask(){
+ctx.clearRect(0,0,900,620);
+const bg=ctx.createLinearGradient(0,0,900,620);
+bg.addColorStop(0,'#17213a');bg.addColorStop(.52,'#272044');bg.addColorStop(1,'#101b32');
+ctx.fillStyle=bg;ctx.fillRect(0,0,900,620);
+// Delicate silver stars behind the mask.
+for(let i=0;i<42;i++){const x=(i*197+43)%900,y=(i*113+29)%620;ctx.fillStyle=i%3===0?'#f4e6ff':'#9eb8e8';ctx.globalAlpha=.38;ctx.beginPath();ctx.arc(x,y,i%4===0?2.1:1.1,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ctx.save();ctx.fillStyle=base;ctx.strokeStyle='#f5f7ff';ctx.lineWidth=8;ctx.lineJoin='round';ctx.shadowColor='#c9d9ff';ctx.shadowBlur=15;
+ctx.beginPath();
+// Each option is a bilateral, upright eye-mask silhouette. The centre bridge is at the top of the nose.
+if(maskShape==='classic'){
+ ctx.moveTo(450,245);
+ ctx.bezierCurveTo(365,188,255,165,160,196);
+ ctx.quadraticCurveTo(90,222,62,282);
+ ctx.quadraticCurveTo(105,355,205,375);
+ ctx.quadraticCurveTo(330,400,450,333);
+ ctx.quadraticCurveTo(570,400,695,375);
+ ctx.quadraticCurveTo(795,355,838,282);
+ ctx.quadraticCurveTo(810,222,740,196);
+ ctx.bezierCurveTo(645,165,535,188,450,245);
+}else if(maskShape==='butterfly'){
+ ctx.moveTo(450,245);
+ ctx.bezierCurveTo(385,190,320,130,210,160);
+ ctx.bezierCurveTo(95,190,55,285,130,355);
+ ctx.bezierCurveTo(205,425,345,385,450,333);
+ ctx.bezierCurveTo(555,385,695,425,770,355);
+ ctx.bezierCurveTo(845,285,805,190,690,160);
+ ctx.bezierCurveTo(580,130,515,190,450,245);
+}else if(maskShape==='cat'){
+ ctx.moveTo(450,245);
+ ctx.quadraticCurveTo(350,175,220,188);
+ ctx.lineTo(115,112);ctx.lineTo(140,260);
+ ctx.quadraticCurveTo(115,350,230,382);
+ ctx.quadraticCurveTo(350,398,450,333);
+ ctx.quadraticCurveTo(550,398,670,382);
+ ctx.quadraticCurveTo(785,350,760,260);
+ ctx.lineTo(785,112);ctx.lineTo(680,188);
+ ctx.quadraticCurveTo(550,175,450,245);
+}else{
+ ctx.moveTo(450,235);
+ ctx.bezierCurveTo(350,175,235,170,150,210);
+ ctx.quadraticCurveTo(85,245,80,292);
+ ctx.quadraticCurveTo(145,365,265,370);
+ ctx.quadraticCurveTo(370,370,450,325);
+ ctx.quadraticCurveTo(530,370,635,370);
+ ctx.quadraticCurveTo(755,365,820,292);
+ ctx.quadraticCurveTo(815,245,750,210);
+ ctx.bezierCurveTo(665,170,550,175,450,235);
+}
+ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.stroke();
+// Eye openings: mirrored almond shapes, pointed at both corners and rounded above/below.
+ctx.globalCompositeOperation='destination-out';
+function almond(cx,cy,rx,ry,tilt){
+ // Rounded oval eye opening with a slight natural upward tilt at the outer edge.
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+ ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+almond(300,292,105,42,-.045);
+almond(600,292,105,42,.045);
+ctx.restore();
+// Silver nose bridge line and small gem at the centre.
+ctx.strokeStyle='#f4eaff';ctx.lineWidth=3;ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(450,238);ctx.lineTo(450,340);ctx.stroke();ctx.globalAlpha=1;
+ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(450,218);ctx.lineTo(462,232);ctx.lineTo(450,246);ctx.lineTo(438,232);ctx.closePath();ctx.fill();
+placed.forEach((p,i)=>{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);ctx.scale(p.scale/100,p.scale/100);drawShape(ctx,p.type,0,0,p.w,p.h,p.color);ctx.restore();if(i===selected){ctx.strokeStyle='#fff';ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(p.w,p.h)*p.scale/200+9,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}})
+}
+function updatePackUI(){let root=$('packs');root.innerHTML='';packs.forEach((p,pi)=>{let unlockedPack=unlocked>=p.unlock;let box=document.createElement('div');box.className='pack'+(unlockedPack?'':' locked');box.innerHTML=`<div class="packhead"><span>${p.name}</span><small>${unlockedPack?'Відкрито':'Після '+(p.unlock+1)+' завдань'}</small></div><div class="pieces"></div>`;let pieces=box.querySelector('.pieces');p.items.forEach(([type,name])=>{let b=document.createElement('button');b.className='piece';b.disabled=!unlockedPack;b.innerHTML=`<canvas width="70" height="55"></canvas><span>${name}</span>`;drawShape(b.querySelector('canvas').getContext('2d'),type,35,27,35,34,jewel);b.onclick=()=>{placed.push({type,x:450+Math.random()*90-45,y:300+Math.random()*90-45,w:65,h:65,scale:100,angle:0,color:jewel});selected=placed.length-1;drawMask();$('selectedLabel').textContent=name};pieces.appendChild(b)});root.appendChild(box)})}
+function updateProgress(){let done=answers.filter(Boolean).length,total=20;$('progressText').textContent=level<0?'Обери рівень':`Рівень: ${done} з ${total}`;$('percent').textContent=level<0?'0%':Math.round(done/total*100)+'%';$('bar').style.width=level<0?'0%':(done/total*100)+'%'}
+function startLevel(l){level=l;index=0;answers=Array(20).fill(false);$('levelChoice').classList.add('hidden');$('finished').classList.add('hidden');$('quizArea').classList.remove('hidden');$('levelName').textContent=['🌱 Початківець','🌟 Дослідник','💎 Майстер геометрії'][l];renderQuestion();updateProgress()}
+function renderQuestion(){let q=banks[level][index];$('stages').innerHTML='';for(let i=0;i<20;i++){let s=document.createElement('span');s.className='stage'+(answers[i]?' done':'')+(i===index?' now':'');s.textContent=i+1;$('stages').appendChild(s)}
+$('questionArea').innerHTML=`<div class="kicker">Завдання ${index+1} із 20</div><div class="question">${q[0]}</div><div class="opts"></div><div class="hint hidden" id="hint"></div>`;q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>checkAnswer(i,b);$('questionArea').querySelector('.opts').appendChild(b)});$('feedback').textContent='Обери правильну відповідь.';$('feedback').className='feedback';$('next').disabled=true;$('next').textContent=index===19?'Завершити рівень':'Наступне завдання →';updateProgress()}
+function checkAnswer(choice,button){if(answers[index])return;let q=banks[level][index],buttons=[...$('questionArea').querySelectorAll('.opt')];buttons.forEach(b=>b.disabled=true);let correct=choice===q[2];answers[index]=correct;button.classList.add(correct?'correct':'wrong');if(!correct)buttons[q[2]].classList.add('correct');$('feedback').className='feedback '+(correct?'good':'');$('feedback').textContent=(correct?'Чудово! ':'Не зовсім. ')+q[4];$('next').disabled=false;if(correct){unlocked=Math.min(15,unlocked+1);$('reward').innerHTML=`<b>✨ Правильна відповідь!</b>Ти відкрив(ла) прогрес у скарбничці прикрас. Продовжуй!`;updatePackUI()}else{$('reward').innerHTML=`<b>Математична підказка</b>${q[3]}`}updateProgress()}
+$('next').onclick=()=>{if(index<19){index++;renderQuestion()}else{let score=answers.filter(Boolean).length;$('quizArea').classList.add('hidden');$('finished').classList.remove('hidden');$('finishText').textContent=`Твій результат: ${score} правильних відповідей із 20. ${score>=16?'Блискуча робота!':score>=10?'Гарний результат!': 'Ти вже знаєш, над чим можна попрацювати. Спробуй ще раз!'} Прикрашай маску або переходь до іншого рівня.`;$('reward').innerHTML='<b>Рівень завершено</b>Ти можеш обрати інший рівень або повторити цей.';}}
+$('changeLevel').onclick=()=>{$('quizArea').classList.add('hidden');$('levelChoice').classList.remove('hidden');level=-1;updateProgress()};
+$('again').onclick=()=>{$('finished').classList.add('hidden');$('levelChoice').classList.remove('hidden');level=-1;updateProgress()};
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.level));
+function addSwatches(id,list,which){let root=$(id);list.forEach(c=>{let b=document.createElement('button');b.className='swatch';b.style.background=c;if(c=== (which==='base'?base:jewel))b.classList.add('active');b.title=c;b.onclick=()=>{if(which==='base')base=c;else{jewel=c;updatePackUI()}root.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawMask()};root.appendChild(b)})}
+addSwatches('baseColors',colors,'base');addSwatches('jewelColors',jewelColors,'jewel');
+function pointerPos(e){let r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*900/r.width,y:(e.clientY-r.top)*620/r.height}}
+board.addEventListener('pointerdown',e=>{let p=pointerPos(e);let found=-1;for(let i=placed.length-1;i>=0;i--){let z=placed[i];if(Math.abs(p.x-z.x)<z.w*z.scale/100/2+10&&Math.abs(p.y-z.y)<z.h*z.scale/100/2+10){found=i;break}}if(found>=0){selected=found;drag={...p};board.setPointerCapture(e.pointerId);drawMask();$('selectedLabel').textContent='Прикрасу обрано'}});
+board.addEventListener('pointermove',e=>{if(!drag||selected===null)return;let p=pointerPos(e);placed[selected].x+=p.x-drag.x;placed[selected].y+=p.y-drag.y;drag=p;drawMask()});
+board.addEventListener('pointerup',()=>drag=null);
+$('copy').onclick=()=>{if(selected!==null){let p={...placed[selected],x:placed[selected].x+25,y:placed[selected].y+25};placed.push(p);selected=placed.length-1;drawMask()}};
+$('remove').onclick=()=>{if(selected!==null){placed.splice(selected,1);selected=null;drawMask()}};
+$('scale').oninput=e=>{if(selected!==null){placed[selected].scale=+e.target.value;drawMask()}};
+$('angle').oninput=e=>{if(selected!==null){placed[selected].angle=+e.target.value;drawMask()}};
+$('mirror').onclick=()=>{if(selected!==null){let p=placed[selected];placed.push({...p,x:900-p.x});selected=placed.length-1;drawMask()}};
+$('reset').onclick=()=>{if(confirm('Очистити всі прикраси на масці?')){placed=[];selected=null;drawMask();$('studioNote').textContent='Маску очищено.'}};
+$('export').onclick=()=>{let name=($('author').value.trim()||'Моя геометрична маска').replace(/[\\/:*?"<>|]/g,'_');let a=document.createElement('a');a.download=name+'.png';a.href=board.toDataURL('image/png');a.click();$('studioNote').textContent='Маску збережено у форматі PNG.'};
+document.querySelectorAll('.shapechoice').forEach(b=>b.onclick=()=>{maskShape=b.dataset.shape;document.querySelectorAll('.shapechoice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('studioNote').textContent='Обрано нову форму маски. Тепер прикрашай її!';drawMask()});
+drawMask();updatePackUI();updateProgress();
+</script>
+</body></html>
